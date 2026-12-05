@@ -52,8 +52,8 @@
         <h1>Compétences</h1>
 
         <p class="tagline">
-          Une présentation structurée des compétences techniques et transversales
-          développées à travers mes projets, mes TP et ma formation.
+          Ce que je sais faire en électronique et en informatique embarquée,
+          avec à chaque fois un exemple concret tiré de mes projets.
         </p>
 
       </div>
@@ -64,61 +64,24 @@
   <!-- COMPETENCES -->
   <section class="section">
     <div class="container">
-
-      <div class="skills-hub">
-
-        <button class="card skill-overview-card" type="button" data-skill-toggle="technical" aria-expanded="false" aria-controls="skills-technical">
-          <h2>Compétences techniques</h2>
-        </button>
-
-        <button class="card skill-overview-card" type="button" data-skill-toggle="transversal" aria-expanded="false" aria-controls="skills-transversal">
-          <h2>Compétences transversales</h2>
-        </button>
-
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Savoir-faire</p>
+        <h2>Compétences techniques</h2>
+        <p>Choisis une compétence pour voir comment je l’ai mise en œuvre dans mes projets.</p>
       </div>
+      <div class="skill-topic-shell" data-topic-group>
+        <div class="skill-topic-tabs" aria-label="Compétences techniques détaillées">
+          <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-concevoir" aria-expanded="true">Concevoir</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-verifier" aria-expanded="false">Vérifier</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-implanter" aria-expanded="false">Implanter</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-programmer" aria-expanded="false">Programmer</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-stm32" aria-expanded="false">STM32</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-pcb" aria-expanded="false">Schéma et PCB</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-mesures" aria-expanded="false">Électronique</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-energie" aria-expanded="false">Énergie</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-automatisme" aria-expanded="false">Automates</button>
+        </div>
 
-      <!-- COMPETENCES TECHNIQUES -->
-      <section class="skills-panel" id="skills-technical" data-skill-panel="technical" aria-hidden="true">
-        <div class="skills-panel-inner">
-
-          <div class="skills-panel-header">
-            <div>
-              <p class="section-kicker">Compétences techniques</p>
-              <h2>Application dans les projets et les TP</h2>
-            </div>
-
-            <button class="btn btn-outline skills-close" type="button" data-skill-close>
-              Fermer
-            </button>
-          </div>
-
-          <div class="skills-panel-scroll technical-skills-layout">
-
-            <article class="card technical-intro-card">
-              <div>
-                <p class="section-kicker">Vue d’ensemble</p>
-                <h3>Un socle technique construit par projets</h3>
-              </div>
-
-              <p>
-                Ces compétences regroupent les savoir-faire mobilisés en BUT GEII :
-                concevoir un système, le vérifier, programmer des cartes embarquées,
-                manipuler des instruments de mesure et comprendre des architectures
-                électroniques ou automatisées.
-              </p>
-            </article>
-
-            <div class="skill-topic-shell" data-topic-group>
-              <div class="skill-topic-tabs" aria-label="Compétences techniques détaillées">
-                <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-concevoir" aria-expanded="true">Concevoir</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-verifier" aria-expanded="false">Vérifier</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-programmer" aria-expanded="false">Programmer</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-stm32" aria-expanded="false">STM32</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-automatisme" aria-expanded="false">Automatisme</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-pcb" aria-expanded="false">ISIS / ARES</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-mesures" aria-expanded="false">Électronique</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-energie" aria-expanded="false">Énergie</button>
-              </div>
 
               <article class="card skill-topic-page is-active" id="topic-concevoir" data-topic-page>
                 <div class="skill-topic-layout">
@@ -245,11 +208,40 @@
                   </div>
                 </div>
               </article>
+              <article class="card skill-topic-page" id="topic-implanter" data-topic-page hidden>
+                <div class="skill-topic-layout">
+                  <div class="skill-topic-copy">
+                    <span class="sport-step">03</span>
+                    <h3>Implanter et fabriquer une carte électronique</h3>
+                    <p>
+                      Implanter, c’est passer du fichier KiCad à une carte qui fonctionne vraiment :
+                      préparer le circuit imprimé, percer, placer et souder les composants, puis contrôler
+                      la carte avant de la mettre sous tension.
+                    </p>
+                    <p>
+                      Sur le kart à hélice, j’ai réalisé la carte de A à Z : PCB, perçage, soudure et essais.
+                      Sur le robot mini-sumo, j’ai percé la carte et soudé les composants CMS, puis intégré
+                      les capteurs sur le châssis.
+                    </p>
+                    <ul class="clean-list">
+                      <li>Soudure traversante et CMS.</li>
+                      <li>Contrôle visuel et au multimètre avant la première mise sous tension.</li>
+                      <li>Intégration mécanique des capteurs et des connecteurs sur le robot.</li>
+                    </ul>
+                  </div>
+                  <div class="technical-image-strip">
+                    <figure>
+                      <img src="assets/images/kah-verifier-emetteur-pcb-arriere.jpg" alt="Face arrière de la carte émetteur du kart à hélice après soudure">
+                      <figcaption>Carte émetteur du kart, côté soudures</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
 
               <article class="card skill-topic-page" id="topic-programmer" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
-                    <span class="sport-step">03</span>
+                    <span class="sport-step">04</span>
                     <h3>Programmer en C / Arduino</h3>
                     <p>
                       La programmation Arduino m’a permis de passer d’un comportement attendu à un
@@ -291,7 +283,7 @@ if (boutonJoueur1Appuye) {
               <article class="card skill-topic-page" id="topic-stm32" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
-                    <span class="sport-step">04</span>
+                    <span class="sport-step">05</span>
                     <h3>Programmer des systèmes embarqués STM32</h3>
                     <p>
                       Les TP STM32 m’ont permis de découvrir une programmation plus proche de l’industrie :
@@ -317,59 +309,20 @@ if (boutonJoueur1Appuye) {
                 </div>
               </article>
 
-              <article class="card skill-topic-page" id="topic-automatisme" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">05</span>
-                    <h3>Analyser et programmer un système automatisé</h3>
-                    <p>
-                      En automatisme industriel, j’ai travaillé sur la plateforme CPLab FESTO avec une
-                      station de presse pneumatique pilotée par automate Siemens ET200SP. Le travail
-                      consistait à comprendre les capteurs, les actionneurs, les sécurités, puis à
-                      représenter le fonctionnement avec des outils industriels.
-                    </p>
-                    <p>
-                      Le GRAFCET m’a permis de décrire la production normale étape par étape. Le GEMMA
-                      m’a aidé à prendre en compte les modes de marche et d’arrêt. Enfin, la programmation
-                      Ladder / CONT dans TIA Portal a servi à traduire cette analyse en logique exécutable.
-                    </p>
-                    <div class="skill-chip-row">
-                      <span>TIA Portal</span>
-                      <span>GRAFCET</span>
-                      <span>GEMMA</span>
-                      <span>Ladder</span>
-                    </div>
-                  </div>
-
-                  <div class="technical-image-strip">
-                    <figure>
-                      <img src="assets/images/automatisme-station-presse.jpg" alt="Station de presse pneumatique utilisée en TP d’automatisme">
-                      <figcaption>Station presse</figcaption>
-                    </figure>
-
-                    <figure>
-                      <img src="assets/images/automatisme-grafcet-presse.jpg" alt="GRAFCET de production normale de la station de presse pneumatique">
-                      <figcaption>GRAFCET</figcaption>
-                    </figure>
-
-                    <figure>
-                      <img src="assets/images/automatisme-gemma-presse.jpg" alt="GEMMA de la station de presse pneumatique">
-                      <figcaption>GEMMA</figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </article>
-
               <article class="card skill-topic-page" id="topic-pcb" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
                     <span class="sport-step">06</span>
-                    <h3>Concevoir un schéma et router une carte</h3>
+                    <h3>Concevoir un schéma et router une carte (KiCad, ISIS/ARES)</h3>
                     <p>
                       Avec ISIS et ARES, j’ai travaillé la continuité entre conception et fabrication.
                       Le schéma sous ISIS permet de représenter le fonctionnement électrique, tandis
                       que le routage sous ARES oblige à prendre en compte le placement réel, les pistes,
                       les connecteurs et les contraintes mécaniques.
+                    </p>
+                    <p>
+                      Sur le robot mini-sumo, je suis passé à KiCad : j’ai réalisé l’essentiel du schéma
+                      électrique et routé le PCB de la carte, en version CMS pour tenir dans un châssis de 10 × 10 cm.
                     </p>
                     <p>
                       Cette compétence montre que je sais produire un document exploitable, pas seulement
@@ -443,207 +396,91 @@ if (boutonJoueur1Appuye) {
                   </figure>
                 </div>
               </article>
-            </div>
 
-          </div>
-        </div>
-      </section>
+              <article class="card skill-topic-page" id="topic-automatisme" data-topic-page hidden>
+                <div class="skill-topic-layout">
+                  <div class="skill-topic-copy">
+                    <span class="sport-step">09</span>
+                    <h3>Découvrir les automates industriels</h3>
+                    <p>
+                      En TP d’automatisme, j’ai travaillé sur la plateforme CPLab FESTO avec une
+                      station de presse pneumatique pilotée par automate Siemens ET200SP. Le travail
+                      consistait à comprendre les capteurs, les actionneurs, les sécurités, puis à
+                      représenter le fonctionnement avec des outils industriels.
+                    </p>
+                    <p>
+                      Le GRAFCET m’a permis de décrire la production normale étape par étape. Le GEMMA
+                      m’a aidé à prendre en compte les modes de marche et d’arrêt. Enfin, la programmation
+                      Ladder / CONT dans TIA Portal a servi à traduire cette analyse en logique exécutable.
+                    </p>
+                    <div class="skill-chip-row">
+                      <span>TIA Portal</span>
+                      <span>GRAFCET</span>
+                      <span>GEMMA</span>
+                      <span>Ladder</span>
+                    </div>
+                  </div>
 
-      <!-- COMPETENCES TRANSVERSALES -->
-      <section class="skills-panel" id="skills-transversal" data-skill-panel="transversal" aria-hidden="true">
-        <div class="skills-panel-inner">
+                  <div class="technical-image-strip">
+                    <figure>
+                      <img src="assets/images/automatisme-station-presse.jpg" alt="Station de presse pneumatique utilisée en TP d’automatisme">
+                      <figcaption>Station presse</figcaption>
+                    </figure>
 
-          <div class="skills-panel-header">
-            <div>
-              <p class="section-kicker">Compétences transversales</p>
-              <h2>Travailler, communiquer et progresser en projet</h2>
-            </div>
+                    <figure>
+                      <img src="assets/images/automatisme-grafcet-presse.jpg" alt="GRAFCET de production normale de la station de presse pneumatique">
+                      <figcaption>GRAFCET</figcaption>
+                    </figure>
 
-            <button class="btn btn-outline skills-close" type="button" data-skill-close>
-              Fermer
-            </button>
-          </div>
-
-          <div class="skills-panel-scroll">
-
-            <article class="card technical-intro-card">
-              <div>
-                <p class="section-kicker">Vue d’ensemble</p>
-                <h3>Des compétences construites toute l’année</h3>
-              </div>
-
-              <p>
-                Les compétences transversales se sont développées dans les TP, les SAE,
-                les comptes rendus et les projets. Elles ne remplacent pas la technique :
-                elles permettent de mieux travailler, de mieux expliquer et de progresser
-                dans une équipe.
-              </p>
-            </article>
-
-            <div class="skill-topic-shell" data-topic-group>
-              <div class="skill-topic-tabs" aria-label="Compétences transversales détaillées">
-                <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-equipe" aria-expanded="true">Travail en équipe</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-communication" aria-expanded="false">Communication technique</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-autonomie" aria-expanded="false">Autonomie</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-organisation" aria-expanded="false">Organisation</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-projet" aria-expanded="false">Gestion de projet</button>
-                <button class="skill-topic-tab" type="button" data-topic-target="topic-problemes" aria-expanded="false">Résolution de problèmes</button>
-              </div>
-
-              <article class="card skill-topic-page is-active" id="topic-equipe" data-topic-page>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">01</span>
-                  <h3>Travailler en équipe pendant les TP et les SAE</h3>
-                  <p>
-                    Le travail en équipe a été présent tout au long de l’année, que ce soit
-                    en TP, en SAE ou dans les projets plus longs. Il ne s’agissait pas seulement
-                    de partager les tâches, mais de construire une démarche commune : comprendre
-                    le sujet ensemble, répartir les rôles, mettre en commun les résultats et
-                    s’assurer que chaque partie du travail reste cohérente avec l’objectif final.
-                  </p>
-                  <p>
-                    Dans les TP, l’équipe permettait de gagner en efficacité : une personne pouvait
-                    câbler ou manipuler pendant qu’une autre relevait les mesures ou vérifiait le
-                    protocole. Dans les SAE, la collaboration était encore plus importante, car il
-                    fallait organiser le travail sur plusieurs séances, faire des choix techniques
-                    communs et assembler les contributions de chacun dans un rendu final.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Répartir les rôles selon les besoins du moment : câblage, mesure, rédaction ou recherche.</li>
-                    <li>Échanger régulièrement pour éviter que chaque partie avance séparément.</li>
-                    <li>Accepter les remarques du groupe et adapter son travail.</li>
-                    <li>Produire un résultat final cohérent, même lorsque plusieurs personnes ont contribué.</li>
-                  </ul>
+                    <figure>
+                      <img src="assets/images/automatisme-gemma-presse.jpg" alt="GEMMA de la station de presse pneumatique">
+                      <figcaption>GEMMA</figcaption>
+                    </figure>
+                  </div>
                 </div>
               </article>
+      </div>
+    </div>
+  </section>
 
-              <article class="card skill-topic-page" id="topic-communication" data-topic-page hidden>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">02</span>
-                  <h3>Communiquer une démarche technique</h3>
-                  <p>
-                    La communication technique consiste à expliquer clairement ce qui a été fait,
-                    pourquoi cela a été fait et ce que les résultats montrent. En BUT GEII, cette
-                    compétence est importante dans les comptes rendus, les soutenances et les échanges
-                    pendant les TP.
-                  </p>
-                  <p>
-                    J’ai appris à présenter un choix de composant, une mesure d’oscilloscope, un schéma
-                    ou une conclusion de conformité de façon compréhensible. Cela demande de ne pas
-                    seulement donner un résultat, mais de relier ce résultat à la méthode utilisée et
-                    au cahier des charges.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Décrire une démarche dans un ordre logique.</li>
-                    <li>Utiliser des schémas, captures et mesures comme preuves.</li>
-                    <li>Employer un vocabulaire technique précis sans rendre l’explication confuse.</li>
-                    <li>Présenter une conclusion claire : ce qui fonctionne, ce qui reste à améliorer.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-autonomie" data-topic-page hidden>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">03</span>
-                  <h3>Gagner en autonomie</h3>
-                  <p>
-                    L’autonomie s’est développée lorsque je devais avancer sans attendre une réponse
-                    immédiate. Cela m’a demandé de relire le sujet, de chercher dans les documents,
-                    de tester une hypothèse, puis de demander de l’aide seulement après avoir identifié
-                    précisément le blocage.
-                  </p>
-                  <p>
-                    Cette autonomie a été utile en programmation, en électronique et en automatisme.
-                    Par exemple, lorsqu’un montage ne réagissait pas comme prévu, je devais vérifier
-                    l’alimentation, les connexions, les valeurs de composants et les mesures avant
-                    de conclure. Cela m’a appris à avancer avec méthode.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Rechercher une information dans un document technique ou un compte rendu.</li>
-                    <li>Tester progressivement au lieu de modifier tout le système en même temps.</li>
-                    <li>Identifier clairement un problème avant de demander une correction.</li>
-                    <li>Corriger une erreur et vérifier que la correction fonctionne réellement.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-organisation" data-topic-page hidden>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">04</span>
-                  <h3>S’organiser dans le temps</h3>
-                  <p>
-                    L’organisation a été nécessaire pour respecter les délais et éviter de se retrouver
-                    avec un compte rendu ou une démonstration incomplète. Dans les projets, il fallait
-                    distinguer les étapes : comprendre le besoin, concevoir, réaliser, tester, corriger
-                    puis présenter.
-                  </p>
-                  <p>
-                    J’ai aussi appris à garder des traces du travail : résultats de mesure, captures
-                    de schémas, photos de montage, remarques sur les erreurs rencontrées. Ces éléments
-                    facilitent la rédaction et montrent la progression réelle du projet.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Découper un projet en étapes simples et vérifiables.</li>
-                    <li>Prioriser ce qui bloque la suite du travail.</li>
-                    <li>Garder des preuves pendant l’avancement, pas seulement à la fin.</li>
-                    <li>Préparer les rendus progressivement pour éviter la précipitation.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-projet" data-topic-page hidden>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">05</span>
-                  <h3>Suivre une logique de projet</h3>
-                  <p>
-                    La gestion de projet consiste à relier chaque action à l’objectif final. Dans les
-                    SAE, il ne suffisait pas de réussir une manipulation isolée : il fallait que les
-                    choix techniques, les essais et les documents produits répondent au cahier des charges.
-                  </p>
-                  <p>
-                    Cette compétence m’a aidé à comprendre l’importance des documents comme le dossier
-                    de conception, le dossier de fabrication ou le dossier de validation. Ils permettent
-                    de suivre l’avancement et de prouver que la solution proposée correspond au besoin.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Relier les tâches au cahier des charges.</li>
-                    <li>Documenter les choix pour pouvoir les justifier.</li>
-                    <li>Vérifier que le prototype correspond à ce qui avait été prévu.</li>
-                    <li>Construire un rendu final lisible pour quelqu’un qui n’a pas suivi toutes les séances.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-problemes" data-topic-page hidden>
-                <div class="skill-topic-copy">
-                  <span class="sport-step">06</span>
-                  <h3>Résoudre des problèmes progressivement</h3>
-                  <p>
-                    La résolution de problèmes a été mobilisée dans presque tous les projets : montage
-                    qui ne fonctionne pas, mesure incohérente, programme qui ne réagit pas correctement
-                    ou résultat différent de l’attendu. J’ai appris à éviter les conclusions trop rapides
-                    et à rechercher la cause étape par étape.
-                  </p>
-                  <p>
-                    La méthode la plus efficace a souvent été de revenir aux bases : vérifier l’alimentation,
-                    contrôler les connexions, tester une partie du programme, comparer avec le schéma,
-                    puis refaire une mesure. Cette démarche m’a permis de progresser techniquement,
-                    mais aussi de gagner en confiance.
-                  </p>
-                  <ul class="clean-list">
-                    <li>Identifier le symptôme exact avant de modifier le système.</li>
-                    <li>Tester les causes possibles une par une.</li>
-                    <li>Comparer le résultat obtenu au comportement attendu.</li>
-                    <li>Expliquer la correction et vérifier qu’elle ne crée pas un nouveau problème.</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Savoir-être</p>
+        <h2>Compétences transversales</h2>
+      </div>
+      <div class="soft-skills-grid">
+        <article class="card soft-skill">
+          <h3>Travail en équipe</h3>
+          <p>Projets à 6 en SAÉ : répartir les rôles, faire le point à chaque séance et assembler un rendu commun.</p>
+          <span class="soft-skill-proof">Robot mini-sumo, kart à hélice</span>
+        </article>
+        <article class="card soft-skill">
+          <h3>Communication technique</h3>
+          <p>Expliquer un choix de composant ou une mesure avec des schémas et des preuves, à l’écrit comme à l’oral.</p>
+          <span class="soft-skill-proof">Dossiers de conception, soutenances</span>
+        </article>
+        <article class="card soft-skill">
+          <h3>Autonomie</h3>
+          <p>Chercher dans les datasheets, tester une hypothèse, puis demander de l’aide sur un blocage précis.</p>
+          <span class="soft-skill-proof">Trigger de Schmitt, projet personnel</span>
+        </article>
+        <article class="card soft-skill">
+          <h3>Organisation</h3>
+          <p>Découper un projet en étapes vérifiables et garder des traces au fil de l’eau.</p>
+          <span class="soft-skill-proof">Suivi des SAÉ</span>
+        </article>
+        <article class="card soft-skill">
+          <h3>Gestion de projet</h3>
+          <p>Relier chaque tâche au cahier des charges et documenter les choix pour les justifier.</p>
+          <span class="soft-skill-proof">Matrice de conformité du robot sumo</span>
+        </article>
+        <article class="card soft-skill">
+          <h3>Résolution de problèmes</h3>
+          <p>Isoler le symptôme, tester les causes une par une, corriger puis revérifier.</p>
+          <span class="soft-skill-proof">Capteur du robot sumo débogué à l’oscilloscope</span>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -652,10 +489,11 @@ if (boutonJoueur1Appuye) {
     <div class="container footer-inner">
       <div class="footer-id">
         <a href="index.html" class="footer-name">Adam Ibrhountane</a>
-        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche une alternance pour ma 3e année (2027/2028).</p>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
       </div>
       <ul class="footer-links">
         <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
         <li><a href="contact.html">Contact</a></li>

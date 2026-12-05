@@ -3540,3 +3540,232 @@ body {
 .page-hero + .section + .section {
   padding-top: clamp(2rem, 4vw, 3rem);
 }
+
+/* ----- Page Compétences (refonte) ----- */
+.skill-topic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.skill-topic-tab {
+  flex: 0 0 auto;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: none;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.skill-topic-tab:hover {
+  border-color: var(--line-blue);
+  color: var(--blue-700);
+}
+
+.skill-topic-tab.is-active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fffefd;
+}
+
+.skill-topic-page {
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+}
+
+.skill-topic-layout {
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.skill-topic-copy h3 {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  margin: 0.3rem 0 0.9rem;
+}
+
+.skill-example-links {
+  gap: 1rem;
+}
+
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.soft-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+}
+
+.soft-skill h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.soft-skill p {
+  margin: 0;
+}
+
+.soft-skill-proof {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+@media (max-width: 900px) {
+  .soft-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Page Contact (refonte) ----- */
+.contact-hero .tagline strong {
+  color: var(--text-primary);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.6rem;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.contact-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-card-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  margin-bottom: 0.6rem;
+}
+
+.contact-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-card-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-accent);
+}
+
+.contact-card-action {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  font-weight: 650;
+  color: var(--blue-700);
+}
+
+.contact-card:hover .contact-card-icon {
+  background: var(--blue-700);
+  color: #fffefd;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.search-card {
+  padding: 1.6rem;
+  border-top: 3px solid var(--blue-700);
+}
+
+.search-card h3 {
+  margin: 0.3rem 0 0.6rem;
+}
+
+.search-card p {
+  margin: 0;
+}
+
+.search-when {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--warm-accent);
+}
+
+.contact-location {
+  margin: 1.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .contact-cards,
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Photo détourée, sans cadre, sur fond blanc ----- */
+.hero-portrait.hero-cutout {
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(closest-side, #ffffff 0%, #ffffff 62%, rgba(255, 255, 255, 0) 100%);
+  overflow: visible;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.hero-portrait.hero-cutout::before,
+.hero-portrait.hero-cutout::after {
+  display: none;
+}
+
+.hero-portrait.hero-cutout img {
+  height: auto;
+  object-fit: contain;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
+}
+
+.hero-portrait.hero-cutout:hover img {
+  transform: none;
+}
+
+.hero-portrait.hero-cutout,
+.hero-portrait.hero-cutout img {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
