@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concevoir le robot mini-sumo | Portfolio BUT GEII</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">Adam Ibrhountane</a>
+
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À propos</a></li>
+      <li><a href="skills.html">Compétences</a></li>
+      <li><a href="projects.html" class="active">Projets</a></li>
+      <li><a href="interests.html">Centres d'intérêt</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="page-hero competence-header">
+  <div class="container">
+    <p class="code">Projet — Robot mini-sumo</p>
+    <h1>Concevoir le robot mini-sumo</h1>
+    <p>De l’architecture électronique au code de la stratégie.</p>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <h2>Présentation de la compétence</h2>
+      <p>Concevoir le robot, c’est partir du cahier des charges (10 × 10 cm, 120 € HT, adversaire détecté à 25 cm, départ sur télécommande, sécurité batterie) pour arriver à une architecture, des composants justifiés, un schéma et un programme.</p>
+    </div>
+    <div class="cards-grid" style="margin-top: 2rem;">
+      <div class="card">
+        <h3>Compétences développées</h3>
+        <ul><li>Analyse fonctionnelle</li><li>Choix de composants par étude comparative</li><li>Dimensionnement</li><li>Schéma sous KiCad</li><li>Programmation de la stratégie</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ma contribution</h3>
+        <p>J’ai réalisé l’essentiel du schéma électrique, dimensionné le pont en H, le récepteur IR et les capteurs (ToF et contraste), et programmé la stratégie du robot en C++.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C1a — Analyse fonctionnelle</h2>
+      <p>Architecture électronique du robot</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <p>
+        L’architecture relie la batterie, la protection (MOSFET), l’interrupteur électronique et le régulateur 5 V
+        au microcontrôleur, qui lit les capteurs et commande le pont en H. Les couleurs distinguent la puissance 7,4 V,
+        le 5 V régulé, les signaux numériques, analogiques et PWM.
+      </p>
+      <img src="assets/images/rms-architecture.png" alt="Architecture électronique du robot mini-sumo" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <h3 style="margin-top: 1rem;">Architecture électronique</h3>
+      <p>Chaque bloc répond à une exigence du cahier des charges : EXIG_ADVERSAIRE, EXIG_DEPART, EXIG_SECUR_BATT, EXIG_PROT_INV_POL…</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C1b — Prototype matériel</h2>
+      <p>Choix des composants et schéma électrique</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <p>Chaque composant clé a été choisi par une étude comparative :</p>
+      <ul>
+        <li><strong>Capteurs d’adversaire :</strong> VL53L3CX plutôt que HC-SR04, Sharp ou VL53L4CD (3 m de portée, cône de 25°, 8,25 €).</li>
+        <li><strong>Pont en H :</strong> DRV8835 en PHASE/ENABLE plutôt que DRV8833 (une seule sortie PWM par moteur).</li>
+        <li><strong>Microcontrôleur :</strong> ATmega328P plutôt que STM32 (logique 5 V native, programmation série, routage simple).</li>
+        <li><strong>Protection :</strong> MOSFET canal P plutôt qu’une diode (8 mV de chute au lieu de 0,7 V).</li>
+      </ul>
+      <img src="assets/images/rms-schema-electrique.png" alt="Schéma électrique du robot mini-sumo sous KiCad" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <h3 style="margin-top: 1rem;">Schéma électrique sous KiCad</h3>
+      <p>Le schéma regroupe acquisition, traitement, action et énergie, avec les condensateurs de découplage au plus près de chaque circuit.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C1b — Dimensionnement</h2>
+      <p>Quelques calculs clés</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <ul>
+        <li><strong>LED du CNY70 :</strong> Rf = (5 − 1,18) / 20 mA = 191 Ω, normalisée à 180 Ω, soit environ 21 mA (limite de 50 mA).</li>
+        <li><strong>Condensateur du pont en H :</strong> C = I·Δt / ΔV avec I = 3 A (deux moteurs à 1,5 A), soit 470 µF.</li>
+        <li><strong>Surveillance batterie :</strong> pont diviseur 2 × 33 kΩ, soit 4,2 V à pleine charge (8,4 V) et 0,13 mA de fuite seulement.</li>
+        <li><strong>Quartz 16 MHz :</strong> deux condensateurs de 22 pF pour une capacité de charge de 18 pF.</li>
+        <li><strong>Régulateur :</strong> LD1117 en 5 V, avec une tension d’entrée minimale de 6,15 V (5 V + 1,15 V de dropout).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C1c — Prototype logiciel</h2>
+      <p>Machine d’états de la stratégie</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <p>
+        Le programme initialise les trois capteurs ToF un par un (adresses 0x30, 0x31, 0x32), attend la trame NEC de l’arbitre,
+        puis boucle : surveillance batterie, gestion du bord du cercle, puis combat. La fonction ci-dessous décide de l’action
+        à chaque tour de boucle selon les distances mesurées et le dernier côté où l’adversaire a été vu.
+      </p>
+      <pre class="code-snippet"><code>char combattre(char derniereVue) {
+  uint16_t distanceAvant = mesure(tofAvant);
+  if (distanceAvant &lt; DIST_CONTACT) {
+    moteurs(VITESSE_MAX, VITESSE_MAX);
+    return &#x27;C&#x27;;
+  }
+  if (distanceAvant &lt; DIST_DETECTION) {
+    moteurs(VITESSE_MAX, VITESSE_COURBE);
+    return &#x27;A&#x27;;
+  }
+  if (mesure(tofGauche) &lt; DIST_DETECTION) {
+    chercherCote(true);
+    return &#x27;G&#x27;;
+  }
+  if (mesure(tofDroite) &lt; DIST_DETECTION) {
+    chercherCote(false);
+    return &#x27;D&#x27;;
+  }
+  if (derniereVue == &#x27;C&#x27;) {
+    moteurs(VITESSE_MAX, VITESSE_MAX);
+    return &#x27;C&#x27;;
+  }
+  if (derniereVue == &#x27;G&#x27;) chercherCote(true);
+  if (derniereVue == &#x27;D&#x27;) chercherCote(false);
+  moteurs(VITESSE_EXPLO, VITESSE_EXPLO);
+  return &#x27;A&#x27;;
+}</code></pre>
+      <h3 style="margin-top: 1rem;">Extrait du programme</h3>
+      <p>Contact (moins de 12 cm) : poussée à fond. Adversaire devant : attaque en courbe. Sur un côté : pivot. Sinon : exploration.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<!-- CONCLUSION -->
+<section class="section">
+  <div class="container">
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Électronique</h3>
+        <p>Choix argumentés des composants et dimensionnement à partir des datasheets.</p>
+      </div>
+      <div class="card">
+        <h3>Logiciel</h3>
+        <p>Stratégie en C++ organisée en machine d’états, avec mode test des capteurs.</p>
+      </div>
+      <div class="card">
+        <h3>Système</h3>
+        <p>Une carte unique qui respecte la taille, le budget et les exigences de sécurité.</p>
+      </div>
+    </div>
+    <p class="text-center mt-lg"><a href="robotsumo.html" class="btn btn-outline">Retour au projet</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
+    </div>
+  </footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérifier le robot mini-sumo | Portfolio BUT GEII</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">Adam Ibrhountane</a>
+
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À propos</a></li>
+      <li><a href="skills.html">Compétences</a></li>
+      <li><a href="projects.html" class="active">Projets</a></li>
+      <li><a href="interests.html">Centres d'intérêt</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="page-hero competence-header">
+  <div class="container">
+    <p class="code">Projet — Robot mini-sumo</p>
+    <h1>Vérifier le robot mini-sumo</h1>
+    <p>Prototypage et simulation de chaque bloc avant la fabrication.</p>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <h2>Présentation de la compétence</h2>
+      <p>Avant de fabriquer la carte, chaque bloc a été validé séparément : prototypage sur breadboard avec une Arduino UNO, ou simulation sous uSimmics. Chaque essai a un objectif, des résultats attendus et un statut de conformité.</p>
+    </div>
+    <div class="cards-grid" style="margin-top: 2rem;">
+      <div class="card">
+        <h3>Compétences développées</h3>
+        <ul><li>Définir un protocole d’essai</li><li>Prototyper sur breadboard</li><li>Simuler</li><li>Analyser un écart et corriger</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ma contribution</h3>
+        <p>J’ai testé sur breadboard le pont en H, le récepteur IR et les capteurs ToF et de contraste avant de les intégrer, et débogué la carte à l’oscilloscope et au multimètre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C2a — Récepteur infrarouge TSOP34438</h2>
+      <p>Décoder la télécommande sans être ébloui</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <p>Objectif : décoder 100 % des trames NEC de la télécommande, même avec un capteur infrarouge Sharp actif à proximité.</p>
+      <img src="assets/images/rms-test-recepteur-ir.jpg" alt="Montage de test du récepteur IR avec un capteur Sharp" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;" >
+      <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Décodage en environnement normal</td><td>Trames NEC reconnues</td><td>Conforme</td></tr><tr><td>Décodage avec Sharp actif</td><td>Trames erronées ou ignorées</td><td>Non conforme</td></tr><tr><td>Après modification mécanique</td><td>Plus de perturbation</td><td>Conforme</td></tr></tbody></table></div>
+      <p style="margin-top:1rem;">Correction : le récepteur est monté en hauteur, en traversant, face orientée vers le plafond, hors du champ des autres capteurs.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C2b — Pont en H DRV8835</h2>
+      <p>Valider le mode PHASE/ENABLE</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <img src="assets/images/rms-test-pont-en-h.jpg" alt="Banc de test du pont en H avec le châssis motorisé" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Vitesse (PWM sur ENABLE)</td><td>Proportionnelle au rapport cyclique</td><td>Conforme</td></tr><tr><td>Sens (PHASE)</td><td>Inversion immédiate</td><td>Conforme</td></tr></tbody></table></div>
+      <p style="margin-top:1rem;">Écart rencontré : la pull-up de 10 kΩ sur MODE avait été oubliée, le module n’était pas en mode PHASE/ENABLE. Un second essai avec la résistance a validé le fonctionnement.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C2c — Capteurs ToF et contraste</h2>
+      <p>Mesurer la distance et voir la ligne blanche</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <img src="assets/images/rms-test-tof.jpg" alt="Test d’un capteur ToF VL53L3CX" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Détection I2C du VL53L3CX</td><td>Adresse détectée</td><td>Conforme</td></tr><tr><td>Changement d’adresse et mesures</td><td>Acquisition continue réussie</td><td>Conforme</td></tr><tr><td>CNY70 blanc / noir (seuil 2,5 V)</td><td>Surface correctement détectée</td><td>Conforme</td></tr></tbody></table></div>
+      <p style="margin-top:1rem;">Écart rencontré : le capteur répondait à l’adresse 0x2A alors que la bibliothèque attendait 0x29. Une fois l’adresse corrigée dans le code, l’initialisation a réussi.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>C2 — Simulations de la partie énergie</h2>
+      <p>uSimmics : protection et interrupteur</p>
+    </div>
+    <div class="card" style="max-width: 950px; margin: auto;">
+      <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Anti-inversion, pôles inversés</td><td>7,48 µA vers la carte</td><td>Conforme</td></tr><tr><td>Anti-inversion, pôles corrects</td><td>0,738 A, 24 mV de chute</td><td>Conforme</td></tr><tr><td>Interrupteur ouvert / fermé</td><td>≈ 0 A / 50,7 mA</td><td>Conforme</td></tr></tbody></table></div>
+      <p style="margin-top:1rem;">Lors de la première simulation, la diode interne du MOSFET conduisait dans les deux cas : il fallait inverser source et drain.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="margin: 4rem auto; max-width: 200px; border: none; border-top: 1px solid var(--sand-400);">
+
+<!-- CONCLUSION -->
+<section class="section">
+  <div class="container">
+    <div class="cards-grid">
+      <div class="card"><h3>Tester bloc par bloc</h3><p>Chaque composant validé seul avant d’être intégré à la carte.</p></div>
+      <div class="card"><h3>Analyser les écarts</h3><p>Éblouissement IR, pull-up oubliée, conflit d’adresse I2C : trois problèmes trouvés et corrigés.</p></div>
+      <div class="card"><h3>Statuer</h3><p>Chaque essai conclu par un statut conforme ou non conforme.</p></div>
+    </div>
+    <p class="text-center mt-lg"><a href="robotsumo.html" class="btn btn-outline">Retour au projet</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
+    </div>
+  </footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>

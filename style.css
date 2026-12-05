@@ -3779,3 +3779,32 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ----- Tableaux d'essais ----- */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.test-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.test-table th,
+.test-table td {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-secondary);
+}
+
+.test-table th {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  background: var(--blue-50);
+}
