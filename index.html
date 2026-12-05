@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio | Étudiant BUT GEII</title>
+  <title>Adam Ibrhountane | Portfolio BUT GEII</title>
+  <meta name="description" content="Portfolio d’Adam Ibrhountane, étudiant en BUT GEII à Bordeaux : projets en électronique et systèmes embarqués. Recherche d’alternance 2027/2028.">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
@@ -20,7 +22,7 @@
   <nav class="navbar">
     <div class="container">
 
-      <a href="index.html" class="logo">MonPortfolio</a>
+      <a href="index.html" class="logo">Adam Ibrhountane</a>
 
       <button class="nav-toggle" aria-label="Menu">
         <span></span>
@@ -41,33 +43,30 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero home-hero">
     <div class="container">
 
       <div class="hero-content">
 
         <div class="hero-text">
-          <p class="subtitle">Étudiant BUT GEII</p>
+          <p class="subtitle">Étudiant en BUT GEII · IUT de Bordeaux</p>
 
           <h1>Adam Ibrhountane</h1>
 
           <p class="tagline">
-            Étudiant passionné par l’électronique, l’informatique
-            et les systèmes embarqués.
+            J’aime comprendre ce qu’il y a derrière les écrans : je conçois des cartes
+            électroniques, je les programme et je les teste jusqu’à ce qu’elles marchent.
+          </p>
+
+          <p class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Je recherche une alternance pour ma 3e année de BUT (2027/2028)
           </p>
 
           <div class="hero-cta">
-            <a href="projects.html" class="btn btn-primary">
-              Voir mes projets
-            </a>
-
-            <a href="contact.html" class="btn btn-outline">
-              Me contacter
-            </a>
-
-            <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" class="btn btn-outline">
-              Voir mon CV
-            </a>
+            <a href="projects.html" class="btn btn-primary">Voir mes projets</a>
+            <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener" class="btn btn-outline">Télécharger mon CV</a>
+            <a href="contact.html" class="btn btn-ghost">Me contacter</a>
           </div>
         </div>
 
@@ -82,81 +81,132 @@
     </div>
   </section>
 
+  <!-- En bref -->
+  <section class="section section-tight">
+    <div class="container">
+      <ul class="facts-grid" aria-label="En bref">
+        <li class="fact">
+          <span class="fact-label">Formation</span>
+          <strong>BUT GEII, 2e année</strong>
+          <p>Électronique, informatique industrielle et systèmes embarqués.</p>
+        </li>
+        <li class="fact">
+          <span class="fact-label">Recherche</span>
+          <strong>Alternance 2027/2028</strong>
+          <p>Pour ma 3e année de BUT, en électronique ou systèmes embarqués.</p>
+        </li>
+        <li class="fact">
+          <span class="fact-label">Langues</span>
+          <strong>Français, arabe, anglais, espagnol</strong>
+          <p>Basé à Bordeaux, originaire de Casablanca.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Projets -->
-  <section class="section" style="background: var(--sand-200);">
+  <section class="section section-soft">
     <div class="container">
 
-      <div class="section-header">
-        <h2>Projets récents</h2>
-        <p>Découvrez quelques-unes de mes réalisations</p>
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Réalisations</p>
+        <h2>Projets phares</h2>
+        <p>Des projets menés de A à Z : cahier des charges, conception, carte électronique, code et vérification.</p>
       </div>
 
-      <div class="cards-grid">
+      <div class="cards-grid projects-grid">
 
         <a href="thermometre.html" class="card project-card">
-
-          <img 
-            src="assets/images/tdb-cover-thermometre-reel.png"
-            alt="Thermomètre de bain"
-          >
-
+          <div class="project-card-media">
+            <img src="assets/images/tdb-cover-thermometre-reel.png" alt="Thermomètre de bain">
+          </div>
           <div class="project-card-content">
-
+            <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Électronique analogique</li></ul>
             <h3>Thermomètre de bain</h3>
-
-            <p>
-              Projet de conception d’un système permettant
-              de mesurer la température de l’eau avec affichage
-              et signalisation.
-            </p>
-
+            <p>Carte qui mesure la température de l’eau, la compare à deux seuils et allume la LED correspondant à l’état du bain.</p>
+            <ul class="project-tech"><li>LM35DZ</li><li>MCP6002</li><li>KiCad</li></ul>
           </div>
         </a>
 
         <a href="kart.html" class="card project-card">
-
-          <img 
-            src="assets/images/kah_cover.png" 
-            alt="Kart à hélice"
-          >
-
+          <div class="project-card-media">
+            <img src="assets/images/kah_cover.png" alt="Kart à hélice">
+          </div>
           <div class="project-card-content">
-
-            <h3>Kart à hélice</h3>
-
-            <p>
-              Projet mêlant mécanique et électronique autour
-              de la conception d’un kart propulsé par hélice.
-            </p>
-
+            <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Systèmes embarqués</li></ul>
+            <h3>Kart à hélice télécommandé</h3>
+            <p>Récepteur embarqué qui décode des trames infrarouges NEC et pilote le moteur, la direction et le klaxon du kart.</p>
+            <ul class="project-tech"><li>ATmega328P</li><li>IR NEC</li><li>PWM</li></ul>
           </div>
         </a>
 
       </div>
 
-      <p class="text-center mt-md">
-        <a href="projects.html" class="btn btn-primary">
-          Tous mes projets
-        </a>
+      <p class="section-cta">
+        <a href="projects.html" class="btn btn-primary">Tous mes projets</a>
       </p>
 
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- Compétences clés -->
+  <section class="section">
     <div class="container">
-
-      <div class="social-links">
-        <a href="#">in</a>
-        <a href="#">gh</a>
-        <a href="#">@</a>
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Savoir-faire</p>
+        <h2>Compétences clés</h2>
       </div>
 
-      <p>
-        © 2026 Adam Ibrhountane — Étudiant BUT GEII
-      </p>
+      <div class="skills-overview">
+        <div class="skills-group">
+          <h3>Électronique</h3>
+          <ul class="chip-list"><li>Conception de schémas</li><li>Routage PCB (KiCad)</li><li>Dimensionnement de composants</li><li>Amplificateurs opérationnels</li></ul>
+        </div>
+        <div class="skills-group">
+          <h3>Informatique embarquée</h3>
+          <ul class="chip-list"><li>C / C++ Arduino</li><li>ATmega328P</li><li>PWM, I2C, interruptions</li><li>Python</li></ul>
+        </div>
+        <div class="skills-group">
+          <h3>Mesure et vérification</h3>
+          <ul class="chip-list"><li>Oscilloscope</li><li>Multimètre</li><li>Simulation</li><li>Protocoles de test</li></ul>
+        </div>
+      </div>
 
+      <p class="section-cta section-cta-left">
+        <a href="skills.html" class="link-arrow">Voir toutes mes compétences →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <h2>Vous cherchez un alternant en électronique ?</h2>
+        <p>Je suis disponible pour échanger sur une alternance à partir de septembre 2027.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a href="contact.html" class="btn btn-light">Me contacter</a>
+        <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener" class="btn btn-outline-light">Mon CV</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche une alternance pour ma 3e année (2027/2028).</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
     </div>
   </footer>
 

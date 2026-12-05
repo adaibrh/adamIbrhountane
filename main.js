@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // ----- Animation au scroll -----
   const elementsToReveal = document.querySelectorAll(
-    '.hero-text, .hero-image, .section-header, .card, .sport-layout, .exercise-card, .game-card, .book-card, .process-item, .project-cover, .interest-clean-item, .game-text-item, .contact-info-block, .contact-link, .skill-topic-tab, .skill-topic-page, .skill-example-card'
+    '.section-header, .card, .sport-layout, .exercise-card, .game-card, .book-card, .process-item, .project-cover, .interest-clean-item, .game-text-item, .contact-info-block, .contact-link, .skill-topic-tab, .skill-topic-page, .skill-example-card'
   );
 
   elementsToReveal.forEach((element, index) => {
@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     animatedElements.forEach(el => observer.observe(el));
+
+    // Sécurité : si un bloc n'a pas été révélé (onglet en arrière-plan, script lent…),
+    // on l'affiche quand même au bout de 2,5 s pour ne jamais laisser une page vide.
+    window.setTimeout(() => {
+      animatedElements.forEach(el => el.classList.add('visible'));
+    }, 2500);
   } else {
     animatedElements.forEach(el => el.classList.add('visible'));
   }

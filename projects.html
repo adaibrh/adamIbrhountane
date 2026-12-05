@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
@@ -17,7 +18,7 @@
 <!-- NAV -->
 <nav class="navbar">
   <div class="container">
-    <a href="index.html" class="logo">MonPortfolio</a>
+    <a href="index.html" class="logo">Adam Ibrhountane</a>
 
     <button class="nav-toggle" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -35,17 +36,13 @@
 </nav>
 
 <!-- HEADER -->
-<section class="hero">
+<header class="page-hero">
   <div class="container">
-    <div class="hero-text">
-      <p class="subtitle">BUT GEII</p>
-      <h1>Mes projets</h1>
-      <p class="tagline">
-        Voici les projets réalisés durant ma formation, illustrant mes compétences techniques et pratiques.
-      </p>
-    </div>
+    <p class="subtitle">Réalisations</p>
+    <h1>Mes projets</h1>
+    <p class="tagline">Les projets menés pendant ma formation en BUT GEII : SAÉ en équipe, travaux d’informatique industrielle et projets personnels.</p>
   </div>
-</section>
+</header>
 
 <!-- PROJETS -->
 <section class="section">
@@ -53,43 +50,51 @@
 
     <div class="cards-grid projects-grid">
 
-      <!-- THERMOMETRE -->
       <a href="thermometre.html" class="card project-card">
-        <img src="assets/images/tdb-cover-thermometre-reel.png" alt="Thermomètre de bain">
-
+        <div class="project-card-media">
+          <img src="assets/images/tdb-cover-thermometre-reel.png" alt="Thermomètre de bain">
+        </div>
         <div class="project-card-content">
+          <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Électronique analogique</li></ul>
           <h3>Thermomètre de bain</h3>
-          <p>Mesure de température avec système électronique embarqué.</p>
+          <p>Carte qui mesure la température de l’eau, la compare à deux seuils et allume la LED correspondant à l’état du bain.</p>
+          <ul class="project-tech"><li>LM35DZ</li><li>MCP6002</li><li>KiCad</li></ul>
         </div>
       </a>
 
-      <!-- KART -->
       <a href="kart.html" class="card project-card">
-        <img src="assets/images/kah_cover.png" alt="Kart à hélice">
-
+        <div class="project-card-media">
+          <img src="assets/images/kah_cover.png" alt="Kart à hélice">
+        </div>
         <div class="project-card-content">
-          <h3>Kart à hélice</h3>
-          <p>Projet de conception et propulsion mécanique d’un véhicule expérimental.</p>
+          <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Systèmes embarqués</li></ul>
+          <h3>Kart à hélice télécommandé</h3>
+          <p>Récepteur embarqué qui décode des trames infrarouges NEC et pilote le moteur, la direction et le klaxon du kart.</p>
+          <ul class="project-tech"><li>ATmega328P</li><li>IR NEC</li><li>PWM</li></ul>
         </div>
       </a>
 
-      <!-- ARDUINO -->
       <a href="arduino.html" class="card project-card">
-        <img src="assets/images/arduino-schema.jpg" alt="Principe du jeu Arduino Piano Tiles">
-
+        <div class="project-card-media">
+          <img src="assets/images/arduino-schema.jpg" alt="Principe du jeu Arduino Piano Tiles">
+        </div>
         <div class="project-card-content">
-          <h3>Projet Arduino AOP</h3>
-          <p>Jeu tactile inspiré de Piano Tiles réalisé sur Arduino.</p>
+          <ul class="project-tags"><li class="tag-type">AOP</li><li>Informatique industrielle</li></ul>
+          <h3>Jeu tactile Arduino</h3>
+          <p>Jeu inspiré de Piano Tiles programmé sur Arduino avec un écran tactile TFT, en 12 heures.</p>
+          <ul class="project-tech"><li>Arduino</li><li>C++</li><li>Écran TFT</li></ul>
         </div>
       </a>
 
-      <!-- TRIGGER SCHMITT RC -->
       <a href="trigger-schmitt-rc.html" class="card project-card">
-        <img src="assets/images/trigger-schmitt-oscillo.jpg" alt="Trigger de Schmitt avec circuit RC">
-
+        <div class="project-card-media">
+          <img src="assets/images/trigger-schmitt-oscillo.jpg" alt="Trigger de Schmitt avec circuit RC">
+        </div>
         <div class="project-card-content">
-          <h3>Trigger de Schmitt + circuit RC</h3>
-          <p>Oscillateur à ampli-op réalisé en autonomie avec mesures à l’oscilloscope.</p>
+          <ul class="project-tags"><li class="tag-type">Perso</li><li>Électronique analogique</li></ul>
+          <h3>Trigger de Schmitt et circuit RC</h3>
+          <p>Oscillateur à amplificateur opérationnel réalisé en autonomie et vérifié à l’oscilloscope.</p>
+          <ul class="project-tech"><li>LM741</li><li>Circuit RC</li><li>Oscilloscope</li></ul>
         </div>
       </a>
 
@@ -98,12 +103,23 @@
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <p>© 2026 Adam Ibrhountane — Étudiant BUT GEII</p>
-  </div>
-</footer>
+<footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche une alternance pour ma 3e année (2027/2028).</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
+    </div>
+  </footer>
 
 <script src="main.js"></script>
 
