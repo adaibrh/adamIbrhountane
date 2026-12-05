@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot mini-sumo | Portfolio BUT GEII</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container">
+
+      <a href="index.html" class="logo">Adam Ibrhountane</a>
+
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html" class="active">Projets</a></li>
+        <li><a href="interests.html">Centres d'intérêt</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="page-hero competence-header project-hero">
+    <div class="container">
+      <p class="code">SAÉ — Robot mini-sumo</p>
+      <h1>Robot mini-sumo autonome</h1>
+      <p>
+        Conception d’un robot de 10 × 10 cm qui démarre sur le signal de l’arbitre,
+        cherche son adversaire avec des capteurs temps de vol et le pousse hors du
+        cercle sans en sortir lui-même.
+      </p>
+    </div>
+  </header>
+
+  <!-- IMAGE DE COUVERTURE -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <figure class="card project-cover">
+        <img src="assets/images/rms-schema-electrique.png" alt="Schéma électrique du robot mini-sumo">
+        <figcaption>
+          Schéma électrique de la carte du robot, réalisé sous KiCad. Projet en cours de réalisation.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section">
+    <div class="container">
+      <div class="sport-layout">
+        <article class="card sport-intro">
+          <p class="section-kicker">Projet SAÉ · Semestre 3</p>
+          <h2>Un robot autonome conçu de A à Z</h2>
+          <p>
+            Projet du semestre 3 de BUT GEII, réalisé en équipe de six pour le tournoi
+            national de robotique sumo des IUT GEII. Le cahier des charges impose un
+            châssis de 10 × 10 cm, un budget de 120 € HT, la détection d’un adversaire
+            à 25 cm minimum, le départ sur la télécommande de l’arbitre et la coupure
+            de la puissance si la batterie passe sous 6,6 V.
+          </p>
+          <p>
+            Ma partie : réaliser l’essentiel du schéma électrique et router le PCB,
+            dimensionner le pont en H, le récepteur IR et les capteurs (ToF et contraste)
+            en les testant sur breadboard, fabriquer la carte (perçage et soudure des CMS)
+            et programmer en C++ l’autonomie et la stratégie du robot.
+          </p>
+        </article>
+        <aside class="quote-card project-summary">
+          <span>6</span>
+          <p>Étudiants dans l’équipe, pour un budget de 120 € HT.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPE TECHNIQUE -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>Principe technique retenu</h2>
+        <p>Une carte unique autour d’un ATmega328P, avec une machine d’états pour la stratégie.</p>
+      </div>
+      <div class="cards-grid sport-cards cards-4">
+        <article class="card">
+          <span class="sport-step">Acquisition</span>
+          <h2>Voir l’adversaire et la ligne</h2>
+          <p>
+            Trois capteurs ToF VL53L3CX (gauche, avant, droite) sur le bus I2C, trois
+            capteurs de contraste CNY70 (deux à l’avant, un à l’arrière) et un récepteur
+            infrarouge TSOP34438 pour le départ.
+          </p>
+        </article>
+        <article class="card">
+          <span class="sport-step">Traitement</span>
+          <h2>Décider en temps réel</h2>
+          <p>
+            Un ATmega328P à 16 MHz, en version CMS, exécute la stratégie. Il se programme
+            en série grâce au bootloader, via un connecteur 4 broches (GND, RESET, RX, TX).
+          </p>
+        </article>
+        <article class="card">
+          <span class="sport-step">Action</span>
+          <h2>Pousser fort</h2>
+          <p>
+            Un pont en H DRV8835 commande deux motoréducteurs GM9 avec une seule sortie
+            PWM par moteur. Les moteurs peuvent appeler jusqu’à 1,5 A chacun en crête.
+          </p>
+        </article>
+        <article class="card">
+          <span class="sport-step">Énergie</span>
+          <h2>Protéger la batterie</h2>
+          <p>
+            Batterie LiPo 2S 7,4 V, MOSFET canal P contre l’inversion de polarité
+            (chute de 8 mV seulement), interrupteur électronique, régulateur LD1117 5 V
+            et pont diviseur 2 × 33 kΩ pour surveiller le seuil de 6,6 V.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Étapes de conception</h2>
+        <p>Les points techniques sur lesquels j’ai travaillé, du schéma aux essais.</p>
+      </div>
+      <div class="skill-topic-shell" data-topic-group>
+        <div class="skill-topic-tabs" aria-label="Étapes techniques du robot mini-sumo">
+          <button class="skill-topic-tab is-active" type="button" data-topic-target="rms-topic-schema" aria-expanded="true">Schéma</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="rms-topic-routage" aria-expanded="false">Routage</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="rms-topic-capteurs" aria-expanded="false">Capteurs</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="rms-topic-ir" aria-expanded="false">Récepteur IR</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="rms-topic-moteurs" aria-expanded="false">Pont en H</button>
+        </div>
+
+        <article class="card skill-topic-page is-active" id="rms-topic-schema" data-topic-page>
+          <div class="skill-topic-layout">
+            <div class="skill-topic-copy">
+              <span class="sport-step">01</span>
+              <h3>Réaliser le schéma électrique sous KiCad</h3>
+              <p>
+                J’ai réalisé l’essentiel du schéma électrique de la carte, organisé en blocs : acquisition (récepteur IR, 3 capteurs ToF, 3 capteurs de contraste), traitement (ATmega328P, quartz 16 MHz, reset, connecteur de programmation), action (pont en H DRV8835) et énergie (protection, interrupteur, régulateur 5 V, surveillance batterie).
+              </p>
+              <p>
+                Le bilan des broches a guidé les choix : les 3 capteurs ToF partagent le bus I2C et sont activés un par un grâce à leur broche XSHUT, et le DRV8835 en mode PHASE/ENABLE ne demande qu’une sortie PWM par moteur.
+              </p>
+              <div class="skill-chip-row"><span>KiCad 9</span><span>ATmega328P</span><span>I2C</span><span>PWM</span></div>
+            </div>
+            <figure class="project-cover">
+              <img src="assets/images/rms-schema-electrique.png" alt="Schéma électrique complet du robot mini-sumo sous KiCad">
+              <figcaption>Schéma électrique complet de la carte : acquisition, traitement, action et énergie.</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="rms-topic-routage" data-topic-page hidden>
+          <div class="skill-topic-layout">
+            <div class="skill-topic-copy">
+              <span class="sport-step">02</span>
+              <h3>Router une carte CMS de 10 × 10 cm</h3>
+              <p>
+                Le robot ne doit pas dépasser 10 × 10 cm : j’ai donc routé la carte en composants CMS (ATmega328P en boîtier TQFP, régulateur SOT-223, MOSFET, résistances et condensateurs), avec les connecteurs des capteurs sur les bords.
+              </p>
+              <p>
+                Les pistes de puissance entre la batterie, le pont en H et les moteurs sont élargies pour supporter des pics de 3 A, et le logo du robot est gravé dans le cuivre.
+              </p>
+              <div class="skill-chip-row"><span>Routage simple face</span><span>CMS</span><span>Pistes de puissance</span></div>
+            </div>
+            <figure class="project-cover">
+              <img src="assets/images/rms-routage-pcb.png" alt="Routage du circuit imprimé du robot mini-sumo, face cuivre">
+              <figcaption>Face cuivre du PCB, avec le logo du robot gravé dans le cuivre.</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="rms-topic-capteurs" data-topic-page hidden>
+          <div class="skill-topic-layout">
+            <div class="skill-topic-copy">
+              <span class="sport-step">03</span>
+              <h3>Dimensionner et tester les capteurs</h3>
+              <p>
+                Capteurs d’adversaire : après comparaison des ultrasons, de l’infrarouge Sharp et des capteurs temps de vol, nous avons retenu le VL53L3CX (portée de 3 m, cône de 25°, 8,25 € contre 14,79 € pour le VL53L4CD). Le test sur breadboard a validé le changement d’adresse I2C et la lecture des distances.
+              </p>
+              <p>
+                Capteurs de sol : les CNY70 sont dimensionnés avec Rf = 180 Ω (environ 21 mA dans la LED) et Rc = 3,9 kΩ, puis testés sur surfaces blanche et noire avec un seuil de 2,5 V.
+              </p>
+              <div class="skill-chip-row"><span>VL53L3CX</span><span>CNY70</span><span>Rf = 180 Ω</span><span>Rc = 3,9 kΩ</span></div>
+            </div>
+            <figure class="project-cover">
+              <img src="assets/images/rms-test-tof.jpg" alt="Test d’un capteur ToF VL53L3CX sur breadboard avec une carte Arduino">
+              <figcaption>Test d’un capteur ToF VL53L3CX sur breadboard.</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="rms-topic-ir" data-topic-page hidden>
+          <div class="skill-topic-layout">
+            <div class="skill-topic-copy">
+              <span class="sport-step">04</span>
+              <h3>Fiabiliser le départ à la télécommande</h3>
+              <p>
+                Le robot doit démarrer sur le signal NEC de la télécommande de l’arbitre. Le TSOP34438 est filtré par un RC (100 Ω, 470 nF) contre le bruit des moteurs.
+              </p>
+              <p>
+                Le test a montré que l’infrarouge d’un capteur Sharp perturbait le récepteur. Nous avons corrigé le problème par l’implantation : récepteur monté en hauteur et orienté vers le plafond, hors du champ des autres capteurs.
+              </p>
+              <div class="skill-chip-row"><span>TSOP34438</span><span>Protocole NEC</span><span>Filtre RC</span></div>
+            </div>
+            <figure class="project-cover">
+              <img src="assets/images/rms-test-recepteur-ir.jpg" alt="Test du récepteur infrarouge TSOP34438 à côté d’un capteur Sharp">
+              <figcaption>Essai de compatibilité entre le récepteur IR et un capteur Sharp.</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="rms-topic-moteurs" data-topic-page hidden>
+          <div class="skill-topic-layout">
+            <div class="skill-topic-copy">
+              <span class="sport-step">05</span>
+              <h3>Piloter les moteurs avec le DRV8835</h3>
+              <p>
+                Le DRV8835 en mode PHASE/ENABLE sépare le sens de rotation (PHASE) et la vitesse (PWM sur ENABLE). Les essais sur breadboard avec le châssis motorisé ont validé la variation de vitesse et l’inversion du sens.
+              </p>
+              <p>
+                Lors du premier essai, la résistance de pull-up de 10 kΩ sur la broche MODE manquait : le module ne fonctionnait pas dans le bon mode. Une fois ajoutée, le mode PHASE/ENABLE a fonctionné comme prévu. Le condensateur de 470 µF absorbe les appels de courant des moteurs.
+              </p>
+              <div class="skill-chip-row"><span>DRV8835</span><span>PHASE/ENABLE</span><span>470 µF</span><span>Motoréducteurs GM9</span></div>
+            </div>
+            <figure class="project-cover">
+              <img src="assets/images/rms-test-pont-en-h.jpg" alt="Test du pont en H DRV8835 avec le châssis motorisé du robot">
+              <figcaption>Banc de test du pont en H avec le châssis motorisé.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIE -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>Stratégie programmée</h2>
+        <p>Le code C++ suit une machine d’états, du départ jusqu’à la poussée.</p>
+      </div>
+      <div class="cards-grid sport-cards cards-4">
+        <article class="card">
+          <span class="sport-step">01</span>
+          <h2>Départ</h2>
+          <p>Les capteurs ToF reçoivent chacun une adresse I2C (0x30, 0x31, 0x32). Le robot attend la trame NEC de l’arbitre, puis recule d’une seconde pour esquiver la première charge.</p>
+        </article>
+        <article class="card">
+          <span class="sport-step">02</span>
+          <h2>Bord du cercle</h2>
+          <p>Si un capteur avant voit la ligne blanche, le robot recule puis pivote de 140°. Si c’est le capteur arrière, il accélère à fond vers l’avant.</p>
+        </article>
+        <article class="card">
+          <span class="sport-step">03</span>
+          <h2>Attaque</h2>
+          <p>Adversaire devant : attaque en courbe pour le prendre par le côté, puis poussée à pleine puissance au contact (moins de 12 cm). Adversaire sur un côté : pivot de 45°, puis de 90° s’il n’est toujours pas en face.</p>
+        </article>
+        <article class="card">
+          <span class="sport-step">04</span>
+          <h2>Recherche et sécurité</h2>
+          <p>Sans adversaire en vue, le robot explore en se souvenant du dernier côté où il l’a vu. La tension batterie est surveillée en continu : sous le seuil, les moteurs s’arrêtent et la LED clignote.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Compétences mobilisées</h2>
+        <p>Les compétences principales travaillées pendant ce projet.</p>
+      </div>
+      <div class="skills-grid">
+        <a href="skills.html" class="card skill-card">
+          <div class="skill-icon">C1</div>
+          <h3>Concevoir</h3>
+          <p>Schéma électrique, choix et dimensionnement des capteurs, du pont en H et de l’alimentation.</p>
+        </a>
+        <a href="skills.html" class="card skill-card">
+          <div class="skill-icon">C2</div>
+          <h3>Vérifier</h3>
+          <p>Prototypage de chaque bloc sur breadboard, simulations et débogage à l’oscilloscope et au multimètre.</p>
+        </a>
+        <a href="skills.html" class="card skill-card">
+          <div class="skill-icon">C3</div>
+          <h3>Implanter</h3>
+          <p>Routage du PCB sous KiCad, perçage et soudure des composants CMS.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section section-soft">
+    <div class="container">
+      <article class="card conclusion-card">
+        <p class="section-kicker">Bilan provisoire</p>
+        <h2>Ce que ce projet m’apporte</h2>
+        <p>
+          Le robot est encore en cours de réalisation. Il m’a déjà fait maîtriser toute la chaîne
+          sous KiCad, du schéma à la carte soudée, et m’a appris à valider chaque composant
+          sur breadboard avant de l’intégrer. Les problèmes rencontrés (récepteur IR ébloui,
+          pull-up oubliée sur le pont en H, conflit d’adresse I2C) m’ont montré l’intérêt de
+          tester bloc par bloc.
+        </p>
+      </article>
+      <p class="text-center mt-lg">
+        <a href="projects.html" class="btn btn-outline">Retour aux projets</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
