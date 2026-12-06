@@ -61,30 +61,21 @@
     </div>
   </header>
 
-  <!-- COMPETENCES -->
+  <!-- COMPETENCES BUT -->
   <section class="section">
     <div class="container">
       <div class="section-header section-header-left">
-        <p class="section-kicker">Savoir-faire</p>
-        <h2>Compétences techniques</h2>
-        <p>Choisis une compétence pour voir comment je l’ai mise en œuvre dans mes projets.</p>
+        <p class="section-kicker">BUT GEII</p>
+        <h2>Mes compétences du BUT</h2>
+        <p>Les compétences du référentiel GEII que j’ai déjà travaillées, chacune illustrée par mes projets.</p>
       </div>
       <div class="skill-topic-shell" data-topic-group>
-        <div class="skill-topic-tabs" aria-label="Compétences techniques détaillées">
+        <div class="skill-topic-tabs" aria-label="Compétences du BUT GEII">
           <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-concevoir" aria-expanded="true">Concevoir</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-verifier" aria-expanded="false">Vérifier</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-implanter" aria-expanded="false">Implanter</button>
-          <span class="skill-topic-tab skill-topic-soon" aria-disabled="true" title="Compétence à venir">Maintenir · à venir</span>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-programmer" aria-expanded="false">Programmer</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-stm32" aria-expanded="false">STM32</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-pcb" aria-expanded="false">Schéma et PCB</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-mesures" aria-expanded="false">Électronique</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-energie" aria-expanded="false">Énergie</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-automatisme" aria-expanded="false">Automates</button>
         </div>
-
-
-              <article class="card skill-topic-page is-active" id="topic-concevoir" data-topic-page>
+<article class="card skill-topic-page is-active" id="topic-concevoir" data-topic-page>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
                     <span class="sport-step">01</span>
@@ -125,6 +116,14 @@
                         </div>
                         <a href="concevoirkart.html" class="btn btn-outline">Voir en détail</a>
                       </article>
+
+                      <article class="skill-example-card">
+                        <div>
+                          <span>Exemple détaillé</span>
+                          <strong>Robot mini-sumo</strong>
+                        </div>
+                        <a href="concevoirrobotsumo.html" class="btn btn-outline">Voir en détail</a>
+                      </article>
                     </div>
                   </div>
 
@@ -146,8 +145,7 @@
                   </div>
                 </div>
               </article>
-
-              <article class="card skill-topic-page" id="topic-verifier" data-topic-page hidden>
+<article class="card skill-topic-page" id="topic-verifier" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
                     <span class="sport-step">02</span>
@@ -188,6 +186,14 @@
                         </div>
                         <a href="verifierkart.html" class="btn btn-outline">Voir en détail</a>
                       </article>
+
+                      <article class="skill-example-card">
+                        <div>
+                          <span>Exemple détaillé</span>
+                          <strong>Robot mini-sumo</strong>
+                        </div>
+                        <a href="verifierrobotsumo.html" class="btn btn-outline">Voir en détail</a>
+                      </article>
                     </div>
                   </div>
 
@@ -209,7 +215,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card skill-topic-page" id="topic-implanter" data-topic-page hidden>
+<article class="card skill-topic-page" id="topic-implanter" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
                     <span class="sport-step">03</span>
@@ -243,20 +249,39 @@
                   </div>
                 </div>
               </article>
+        <p class="skill-soon-note"><strong>Maintenir</strong> : compétence à venir dans la suite de ma formation.</p>
+      </div>
+    </div>
+  </section>
 
-              <article class="card skill-topic-page" id="topic-programmer" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">04</span>
-                    <h3>Programmer en C / Arduino</h3>
-                    <p>
+  <!-- SAVOIR-FAIRE TECHNIQUES -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Outils et techniques</p>
+        <h2>Savoir-faire techniques</h2>
+        <p>Les techniques et les outils que j’utilise dans ces projets.</p>
+      </div>
+      <div class="know-grid">
+        <article class="card know-card">
+          <h3>Programmer en C / Arduino</h3>
+          <p>
                       La programmation Arduino m’a permis de passer d’un comportement attendu à un
                       programme structuré. Pour l’horloge d’échecs, il fallait gérer deux joueurs,
                       deux boutons, deux temps restants, un affichage et un changement d’état à chaque
                       appui. L’intérêt du projet était de faire fonctionner une logique complète sans
                       bloquer le microcontrôleur.
                     </p>
-                    <p>
+          <div class="skill-chip-row">
+                      <span>Entrées numériques</span>
+                      <span>Variables d’état</span>
+                      <span>millis()</span>
+                      <span>Affichage</span>
+                    </div>
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Programmer en C / Arduino</h4>
+            <p>
                       J’ai donc utilisé une logique d’états : joueur 1 actif, joueur 2 actif, pause,
                       fin de partie. La fonction <code>millis()</code> permettait de calculer le temps
                       écoulé sans arrêter le programme, contrairement à une temporisation bloquante.
@@ -271,33 +296,25 @@ if (boutonJoueur1Appuye) {
   joueurActif = 2;
   dernierInstant = millis();
 }</code></pre>
-                    <div class="skill-chip-row">
-                      <span>Entrées numériques</span>
-                      <span>Variables d’état</span>
-                      <span>millis()</span>
-                      <span>Affichage</span>
-                    </div>
-                  </div>
-
-                  <figure class="project-cover">
+<figure class="project-cover">
                     <img src="assets/images/arduino-code.jpg" alt="Extrait de code Arduino">
                     <figcaption>Exemple de programmation Arduino utilisée pour structurer un comportement interactif.</figcaption>
                   </figure>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-stm32" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">05</span>
-                    <h3>Programmer des systèmes embarqués STM32</h3>
-                    <p>
+          </details>
+        </article>
+        <article class="card know-card">
+          <h3>Systèmes embarqués STM32</h3>
+          <p>
                       Les TP STM32 m’ont permis de découvrir une programmation plus proche de l’industrie :
                       configuration avec STM32CubeMX, développement sous Keil, utilisation de la HAL et
                       gestion de périphériques variés. J’ai travaillé sur les GPIO, interruptions, PWM,
                       SPI, I2C, ADC et UART.
                     </p>
-                    <p>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Programmer des systèmes embarqués STM32</h4>
+            <p>
                       Le projet final consistait à piloter et superviser un moteur à courant continu.
                       Cela m’a demandé de relier la partie logicielle à un phénomène physique : mesurer,
                       commander, afficher ou transmettre des informations. Cette compétence prouve que
@@ -306,27 +323,25 @@ if (boutonJoueur1Appuye) {
                     <a href="assets/documents/stm32-projet.pdf" target="_blank" class="btn btn-outline">
                       Ouvrir le compte rendu STM32
                     </a>
-                  </div>
-
-                  <figure class="project-cover">
+<figure class="project-cover">
                     <img src="assets/images/stm32-moteur-montage.jpg" alt="Montage STM32 avec moteur à courant continu">
                     <figcaption>Supervision d’un moteur avec STM32.</figcaption>
                   </figure>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-pcb" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">06</span>
-                    <h3>Concevoir un schéma et router une carte (KiCad, ISIS/ARES)</h3>
-                    <p>
+          </details>
+        </article>
+        <article class="card know-card">
+          <h3>Schéma et PCB</h3>
+          <p>
                       Avec ISIS et ARES, j’ai travaillé la continuité entre conception et fabrication.
                       Le schéma sous ISIS permet de représenter le fonctionnement électrique, tandis
                       que le routage sous ARES oblige à prendre en compte le placement réel, les pistes,
                       les connecteurs et les contraintes mécaniques.
                     </p>
-                    <p>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Concevoir un schéma et router une carte (KiCad, ISIS/ARES)</h4>
+            <p>
                       Sur le robot mini-sumo, je suis passé à KiCad : j’ai réalisé l’essentiel du schéma
                       électrique et routé le PCB de la carte, en version CMS pour tenir dans un châssis de 10 × 10 cm.
                     </p>
@@ -336,9 +351,7 @@ if (boutonJoueur1Appuye) {
                       demandé de penser à la lisibilité, à l’organisation des composants et à la cohérence
                       avec le dossier de conception.
                     </p>
-                  </div>
-
-                  <div class="technical-image-strip">
+<div class="technical-image-strip">
                     <figure>
                       <img src="assets/images/kah-schema-traitement.png" alt="Schéma électronique du bloc traitement sous ISIS">
                       <figcaption>Schéma ISIS</figcaption>
@@ -349,85 +362,78 @@ if (boutonJoueur1Appuye) {
                       <figcaption>Routage ARES</figcaption>
                     </figure>
                   </div>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-mesures" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">07</span>
-                    <h3>Pratiquer l’électronique analogique</h3>
-                    <p>
+          </details>
+        </article>
+        <article class="card know-card">
+          <h3>Électronique analogique</h3>
+          <p>
                       Les TP d’électronique analogique m’ont appris à utiliser les appareils de mesure
                       de manière rigoureuse : générateur basse fréquence, oscilloscope, alimentation
                       stabilisée et multimètre. L’objectif était d’observer un signal, de mesurer une
                       grandeur et d’interpréter le comportement du montage.
                     </p>
-                    <p>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Pratiquer l’électronique analogique</h4>
+            <p>
                       Cette compétence est importante parce qu’un schéma correct ne suffit pas toujours :
                       il faut savoir vérifier la réalité du montage, repérer un mauvais câblage, un seuil
                       mal réglé ou une valeur incohérente. Les mesures donnent une preuve concrète du
                       fonctionnement.
                     </p>
-                  </div>
-
-                  <figure class="project-cover">
+<figure class="project-cover">
                     <img src="assets/images/tp-electronique-montage.jpg" alt="TP d’électronique analogique avec GBF, oscilloscope et platine de câblage">
                     <figcaption>Mesure et analyse de signaux en TP.</figcaption>
                   </figure>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-energie" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">08</span>
-                    <h3>Comprendre l’énergie électrique</h3>
-                    <p>
+          </details>
+        </article>
+        <article class="card know-card">
+          <h3>Énergie électrique</h3>
+          <p>
                       En énergie électrique, j’ai étudié des systèmes monophasés et triphasés avec une
                       alimentation TBTS. Les manipulations m’ont permis de mesurer tensions, courants
                       et puissances, puis de comprendre les différences entre les montages étoile et
                       triangle.
                     </p>
-                    <p>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Comprendre l’énergie électrique</h4>
+            <p>
                       Cette compétence complète les projets électroniques : elle m’aide à mieux comprendre
                       l’alimentation des systèmes, les grandeurs électriques mises en jeu et l’importance
                       de travailler avec méthode lorsqu’on manipule une installation.
                     </p>
-                  </div>
-
-                  <figure class="project-cover">
+<figure class="project-cover">
                     <img src="assets/images/energie-montage-alimentation.jpg" alt="TP d’énergie sur réseau triphasé avec alimentation TBTS">
                     <figcaption>TP triphasé avec alimentation TBTS.</figcaption>
                   </figure>
-                </div>
-              </article>
-
-              <article class="card skill-topic-page" id="topic-automatisme" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">09</span>
-                    <h3>Découvrir les automates industriels</h3>
-                    <p>
+          </details>
+        </article>
+        <article class="card know-card">
+          <h3>Automates industriels</h3>
+          <p>
                       En TP d’automatisme, j’ai travaillé sur la plateforme CPLab FESTO avec une
                       station de presse pneumatique pilotée par automate Siemens ET200SP. Le travail
                       consistait à comprendre les capteurs, les actionneurs, les sécurités, puis à
                       représenter le fonctionnement avec des outils industriels.
                     </p>
-                    <p>
-                      Le GRAFCET m’a permis de décrire la production normale étape par étape. Le GEMMA
-                      m’a aidé à prendre en compte les modes de marche et d’arrêt. Enfin, la programmation
-                      Ladder / CONT dans TIA Portal a servi à traduire cette analyse en logique exécutable.
-                    </p>
-                    <div class="skill-chip-row">
+          <div class="skill-chip-row">
                       <span>TIA Portal</span>
                       <span>GRAFCET</span>
                       <span>GEMMA</span>
                       <span>Ladder</span>
                     </div>
-                  </div>
-
-                  <div class="technical-image-strip">
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Découvrir les automates industriels</h4>
+            <p>
+                      Le GRAFCET m’a permis de décrire la production normale étape par étape. Le GEMMA
+                      m’a aidé à prendre en compte les modes de marche et d’arrêt. Enfin, la programmation
+                      Ladder / CONT dans TIA Portal a servi à traduire cette analyse en logique exécutable.
+                    </p>
+<div class="technical-image-strip">
                     <figure>
                       <img src="assets/images/automatisme-station-presse.jpg" alt="Station de presse pneumatique utilisée en TP d’automatisme">
                       <figcaption>Station presse</figcaption>
@@ -443,13 +449,13 @@ if (boutonJoueur1Appuye) {
                       <figcaption>GEMMA</figcaption>
                     </figure>
                   </div>
-                </div>
-              </article>
+          </details>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section">
     <div class="container">
       <div class="section-header section-header-left">
         <p class="section-kicker">Savoir-être</p>
