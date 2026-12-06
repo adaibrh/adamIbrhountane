@@ -74,7 +74,7 @@
     </div>
     <div class="card" style="max-width: 950px; margin: auto;">
       <p>Objectif : décoder 100 % des trames NEC de la télécommande, même avec un capteur infrarouge Sharp actif à proximité.</p>
-      <img src="assets/images/rms-test-recepteur-ir.jpg" alt="Montage de test du récepteur IR avec un capteur Sharp" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;" >
+      <div class="rms-figs"><figure><img src="assets/images/rms-derisquage-ir-sharp.jpg" alt="Montage de test du récepteur IR TSOP avec un capteur Sharp" loading="lazy"><figcaption>Montage de test : récepteur TSOP et capteur Sharp</figcaption></figure><figure><img src="assets/images/rms-schema-ir-sharp.png" alt="Schéma de câblage du récepteur IR et du capteur Sharp" loading="lazy"><figcaption>Schéma du montage de dérisquage</figcaption></figure></div>
       <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Décodage en environnement normal</td><td>Trames NEC reconnues</td><td>Conforme</td></tr><tr><td>Décodage avec Sharp actif</td><td>Trames erronées ou ignorées</td><td>Non conforme</td></tr><tr><td>Après modification mécanique</td><td>Plus de perturbation</td><td>Conforme</td></tr></tbody></table></div>
       <p style="margin-top:1rem;">Correction : le récepteur est monté en hauteur, en traversant, face orientée vers le plafond, hors du champ des autres capteurs.</p>
     </div>
@@ -90,7 +90,7 @@
       <p>Valider le mode PHASE/ENABLE</p>
     </div>
     <div class="card" style="max-width: 950px; margin: auto;">
-      <img src="assets/images/rms-test-pont-en-h.jpg" alt="Banc de test du pont en H avec le châssis motorisé" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <div class="rms-figs"><figure><img src="assets/images/rms-derisquage-pont-en-h.jpg" alt="Test du pont en H DRV8835 avec les moteurs du châssis" loading="lazy"><figcaption>Pont en H DRV8835 et moteurs du châssis</figcaption></figure><figure><img src="assets/images/rms-schema-pont-en-h.png" alt="Schéma de câblage du pont en H DRV8835" loading="lazy"><figcaption>Schéma du montage de dérisquage</figcaption></figure></div>
       <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Vitesse (PWM sur ENABLE)</td><td>Proportionnelle au rapport cyclique</td><td>Conforme</td></tr><tr><td>Sens (PHASE)</td><td>Inversion immédiate</td><td>Conforme</td></tr></tbody></table></div>
       <p style="margin-top:1rem;">Écart rencontré : la pull-up de 10 kΩ sur MODE avait été oubliée, le module n’était pas en mode PHASE/ENABLE. Un second essai avec la résistance a validé le fonctionnement.</p>
     </div>
@@ -106,7 +106,7 @@
       <p>Mesurer la distance et voir la ligne blanche</p>
     </div>
     <div class="card" style="max-width: 950px; margin: auto;">
-      <img src="assets/images/rms-test-tof.jpg" alt="Test d’un capteur ToF VL53L3CX" style="width: 100%; max-width: 850px; margin: auto; display: block; border-radius: var(--radius-sm); object-fit: contain; max-height: 520px;">
+      <div class="rms-figs"><figure><img src="assets/images/rms-derisquage-tof.jpg" alt="Test d’un capteur ToF VL53L3CX sur breadboard" loading="lazy"><figcaption>Capteur de distance ToF VL53L3CX</figcaption></figure><figure><img src="assets/images/rms-derisquage-cny70.jpg" alt="Test du capteur de sol CNY70" loading="lazy"><figcaption>Capteur de sol CNY70</figcaption></figure><figure><img src="assets/images/rms-schema-cny70.png" alt="Schéma de câblage du capteur CNY70" loading="lazy"><figcaption>Schéma du CNY70 (seuil 2,5 V)</figcaption></figure></div>
       <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Détection I2C du VL53L3CX</td><td>Adresse détectée</td><td>Conforme</td></tr><tr><td>Changement d’adresse et mesures</td><td>Acquisition continue réussie</td><td>Conforme</td></tr><tr><td>CNY70 blanc / noir (seuil 2,5 V)</td><td>Surface correctement détectée</td><td>Conforme</td></tr></tbody></table></div>
       <p style="margin-top:1rem;">Écart rencontré : le capteur répondait à l’adresse 0x2A alors que la bibliothèque attendait 0x29. Une fois l’adresse corrigée dans le code, l’initialisation a réussi.</p>
     </div>
@@ -122,6 +122,7 @@
       <p>uSimmics : protection et interrupteur</p>
     </div>
     <div class="card" style="max-width: 950px; margin: auto;">
+      <div class="rms-figs"><figure><img src="assets/images/rms-simulation-polarite.png" alt="Simulation uSimmics de la protection contre l’inversion de polarité" loading="lazy"><figcaption>Simulation de la protection : 24 mV de chute pour 0,738 A</figcaption></figure></div>
       <div class="table-wrap"><table class="test-table"><thead><tr><th>Grandeur</th><th>Résultat</th><th>Statut</th></tr></thead><tbody><tr><td>Anti-inversion, pôles inversés</td><td>7,48 µA vers la carte</td><td>Conforme</td></tr><tr><td>Anti-inversion, pôles corrects</td><td>0,738 A, 24 mV de chute</td><td>Conforme</td></tr><tr><td>Interrupteur ouvert / fermé</td><td>≈ 0 A / 50,7 mA</td><td>Conforme</td></tr></tbody></table></div>
       <p style="margin-top:1rem;">Lors de la première simulation, la diode interne du MOSFET conduisait dans les deux cas : il fallait inverser source et drain.</p>
     </div>
