@@ -58,9 +58,9 @@
   <section class="section" style="padding-top: 0;">
     <div class="container">
       <figure class="card project-cover">
-        <img src="assets/images/rms-schema-electrique.png" alt="Schéma électrique du robot mini-sumo">
+        <img src="assets/images/rms-carte-soudee.jpg" alt="Carte électronique du robot mini-sumo, soudée">
         <figcaption>
-          Schéma électrique de la carte du robot, réalisé sous KiCad. Projet en cours de réalisation.
+          La carte du robot après perçage et soudure des composants CMS. Projet en cours de réalisation.
         </figcaption>
       </figure>
     </div>
@@ -185,13 +185,13 @@
                 Le robot ne doit pas dépasser 10 × 10 cm : j’ai donc routé la carte en composants CMS (ATmega328P en boîtier TQFP, régulateur SOT-223, MOSFET, résistances et condensateurs), avec les connecteurs des capteurs sur les bords.
               </p>
               <p>
-                Les pistes de puissance entre la batterie, le pont en H et les moteurs sont élargies pour supporter des pics de 3 A, et le logo du robot est gravé dans le cuivre.
+                La carte est double face : les signaux passent surtout sur le dessus, la face inférieure porte un plan de masse et quelques pistes, reliées par 18 vias. Les pistes de puissance entre la batterie, le pont en H et les moteurs sont élargies pour supporter des pics de 3 A, et le logo du robot est gravé dans le cuivre.
               </p>
-              <div class="skill-chip-row"><span>Routage simple face</span><span>CMS</span><span>Pistes de puissance</span></div>
+              <div class="skill-chip-row"><span>Double face + plan de masse</span><span>CMS</span><span>Pistes de puissance</span></div>
             </div>
             <figure class="project-cover">
-              <img src="assets/images/rms-routage-pcb.png" alt="Routage du circuit imprimé du robot mini-sumo, face cuivre">
-              <figcaption>Face cuivre du PCB, avec le logo du robot gravé dans le cuivre.</figcaption>
+              <img src="assets/images/rms-routage-kicad.png" alt="Routage KiCad du circuit imprimé du robot mini-sumo, pistes du dessus en rouge et du dessous en bleu">
+              <figcaption>Routage final sous KiCad (69,8 × 74,8 mm) : pistes du dessus en rouge, dessous et plan de masse en bleu.</figcaption>
             </figure>
           </div>
         </article>
