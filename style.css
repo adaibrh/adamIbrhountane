@@ -3820,3 +3820,6 @@ body {
   .rms-gallery figure:first-child { grid-row: span 2; }
   .rms-gallery figure:first-child img { height: 100%; min-height: 0; flex: 1; }
 }
+.skill-card-soon { opacity: 0.6; border-style: dashed; }
+.skill-topic-tab.skill-topic-soon { opacity: 0.55; border-style: dashed; cursor: default; pointer-events: none; }
+@media (min-width: 1000px) { .skills-grid:has(.skill-card-soon) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -74,6 +74,7 @@
           <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-concevoir" aria-expanded="true">Concevoir</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-verifier" aria-expanded="false">Vérifier</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-implanter" aria-expanded="false">Implanter</button>
+          <span class="skill-topic-tab skill-topic-soon" aria-disabled="true" title="Compétence à venir">Maintenir · à venir</span>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-programmer" aria-expanded="false">Programmer</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-stm32" aria-expanded="false">STM32</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-pcb" aria-expanded="false">Schéma et PCB</button>
@@ -221,7 +222,8 @@
                     <p>
                       Sur le kart à hélice, j’ai réalisé la carte de A à Z : PCB, perçage, soudure et essais.
                       Sur le robot mini-sumo, j’ai percé la carte et soudé les composants CMS, puis intégré
-                      les capteurs sur le châssis.
+                      les capteurs sur le châssis. Les capteurs de sol CNY70 ont été implantés sur un module
+                      dédié, fixé sous le robot, après avoir dimensionné leurs résistances (180 Ω et 3,9 kΩ).
                     </p>
                     <ul class="clean-list">
                       <li>Soudure traversante et CMS.</li>
