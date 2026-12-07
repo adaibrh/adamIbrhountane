@@ -272,3 +272,47 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
 });
+
+/* Cyber CV : bouton flottant + fenêtre vidéo (décembre 2026) */
+(function () {
+  const VIDEO = 'https://drive.google.com/file/d/1IsHG_Ypu7H5STf1SdeP6u3GW9mQbfVXW/preview';
+  const LINK = 'https://drive.google.com/file/d/1IsHG_Ypu7H5STf1SdeP6u3GW9mQbfVXW/view';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cybercv-fab';
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.innerHTML = '<span class="cybercv-new">Nouveau</span><span class="cybercv-play" aria-hidden="true">▶</span><span>Regardez mon cyber CV</span>';
+  const modal = document.createElement('div');
+  modal.className = 'cybercv-modal';
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Mon cyber CV en vidéo');
+  modal.innerHTML =
+    '<div class="cybercv-backdrop" data-close></div>' +
+    '<div class="cybercv-box">' +
+      '<div class="cybercv-head"><div><span class="cybercv-new">Tout récent</span><h2>Mon cyber CV</h2></div>' +
+      '<button type="button" class="cybercv-close" data-close aria-label="Fermer">×</button></div>' +
+      '<div class="cybercv-frame"></div>' +
+      '<p class="cybercv-foot">2 min 19 s pour me découvrir, de mes loisirs au robot sumo. ' +
+      '<a href="' + LINK + '" target="_blank" rel="noopener">Ouvrir dans Google Drive</a></p>' +
+    '</div>';
+  document.body.appendChild(btn);
+  document.body.appendChild(modal);
+  const frame = modal.querySelector('.cybercv-frame');
+  function open() {
+    frame.innerHTML = '<iframe src="' + VIDEO + '" title="Cyber CV d’Adam Ibrhountane" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    modal.hidden = false;
+    document.body.classList.add('cybercv-open');
+    modal.querySelector('.cybercv-close').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    frame.innerHTML = '';
+    document.body.classList.remove('cybercv-open');
+    btn.focus();
+  }
+  btn.addEventListener('click', open);
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+})();
