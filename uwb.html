@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiolocalisation UWB | Portfolio BUT GEII</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container">
+
+      <a href="index.html" class="logo">Adam Ibrhountane</a>
+
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html" class="active">Projets</a></li>
+        <li><a href="interests.html">Centres d'intérêt</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="page-hero competence-header project-hero">
+    <div class="container">
+      <p class="code">Projet tuteuré — Radiolocalisation UWB · en cours</p>
+      <h1>Radiolocalisation d’une cible par antennes ultra large bande</h1>
+      <p>
+        Localiser un objet en intérieur à quelques centimètres près, en mesurant le temps
+        de vol d’impulsions radio entre une cible et quatre balises fixes.
+      </p>
+    </div>
+  </header>
+
+  <!-- IMAGE DE COUVERTURE -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <figure class="card project-cover">
+        <img src="assets/images/uwb-principe.svg" alt="Principe : quatre anchors fixes aux coins de la zone mesurent leur distance au tag mobile">
+        <figcaption>
+          Un tag mobile et quatre anchors fixes : la position du tag est calculée à partir des quatre distances mesurées. Projet en cours.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section">
+    <div class="container">
+      <div class="sport-layout">
+        <article class="card sport-intro">
+          <p class="section-kicker">Projet tuteuré · En binôme · En cours</p>
+          <h2>Mesurer une distance avec le temps de vol d’une onde radio</h2>
+          <p>
+            Le projet consiste à localiser une cible mobile (le <strong>tag</strong>) dans une pièce
+            grâce à quatre balises fixes (les <strong>anchors</strong>). Chaque carte embarque un ESP32
+            et une puce DW1000, qui émet des impulsions radio ultra large bande (UWB). Ces impulsions
+            sont si courtes que la puce peut dater leur arrivée à quelques dizaines de picosecondes
+            près : en mesurant le temps d’aller-retour d’un message, on obtient la distance entre deux cartes.
+          </p>
+          <p>
+            Le projet reprend le travail d’une équipe de l’année précédente, qui ne fonctionnait pas
+            entièrement : les distances étaient fausses de plus de 60 cm et le tag ne calculait jamais
+            la position. Notre travail, en binôme, consiste à remettre la chaîne de mesure en marche,
+            à calibrer les cartes, puis à réécrire les programmes des anchors et du tag jusqu’au
+            calcul de la position.
+          </p>
+        </article>
+        <aside class="quote-card project-summary">
+          <span>−2,8 cm</span>
+          <p>Erreur de distance après calibration, contre +65 cm au départ.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPE TECHNIQUE -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>Principe technique retenu</h2>
+        <p>Des distances radio très précises, puis un calcul de position.</p>
+      </div>
+      <div class="cards-grid sport-cards">
+        <article class="card">
+          <span class="sport-step">01</span>
+          <h2>Mesurer par temps de vol</h2>
+          <p>Le tag et chaque anchor échangent des messages horodatés. La puce calcule le temps de vol de l’onde, puis la distance (d = c × t). Une erreur de 1 ns correspond déjà à 30 cm, d’où l’importance de la calibration.</p>
+        </article>
+        <article class="card">
+          <span class="sport-step">02</span>
+          <h2>Trouver la position</h2>
+          <p>Chaque distance place le tag sur un cercle centré sur une anchor. Comme les mesures ne sont jamais parfaites, les cercles ne se coupent pas en un point : la position est calculée par moindres carrés avec toutes les anchors.</p>
+        </article>
+        <article class="card">
+          <span class="sport-step">03</span>
+          <h2>Notre travail</h2>
+          <p>Mise en service de la bibliothèque DW1000, programme de calibration de l’antenna delay, puis réécriture des programmes des anchors (un seul code pour les quatre) et du tag (distances et position).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Architecture du système</h2>
+        <p>Cinq cartes identiques, deux rôles différents.</p>
+      </div>
+      <div class="card" style="max-width: 950px; margin: auto;">
+        <div class="table-wrap"><table class="test-table"><thead><tr><th>Bloc</th><th>Matériel / logiciel</th><th>Rôle</th></tr></thead><tbody>
+          <tr><td>Anchors (×4)</td><td>ESP32 UWB (DW1000), positions connues</td><td>Balises fixes qui répondent au tag, chacune avec son antenna delay calibré</td></tr>
+          <tr><td>Tag</td><td>ESP32 UWB (DW1000)</td><td>Cible mobile : mesure sa distance à chaque anchor et calcule sa position</td></tr>
+          <tr><td>Liaison radio</td><td>UWB, bibliothèque DW1000</td><td>Échange des messages de mesure de distance</td></tr>
+          <tr><td>Traitement</td><td>Programmes Arduino (C/C++) sur ESP32</td><td>Filtrage des mesures, trilatération par moindres carrés</td></tr>
+          <tr><td>Affichage</td><td>Moniteur série</td><td>Distances, position (x, y) et erreur RMS deux fois par seconde</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPES -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>Étapes du projet</h2>
+        <p>De la première mesure fausse au calcul de position.</p>
+      </div>
+      <div class="skill-topic-shell" data-topic-group>
+        <div class="skill-topic-tabs" aria-label="Étapes du projet UWB">
+          <button class="skill-topic-tab is-active" type="button" data-topic-target="uwb-t1" aria-expanded="true">Mesure</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="uwb-t2" aria-expanded="false">Calibration</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="uwb-t3" aria-expanded="false">Anchors</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="uwb-t4" aria-expanded="false">Tag et position</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="uwb-t5" aria-expanded="false">En cours</button>
+        </div>
+        <article class="card skill-topic-page is-active" id="uwb-t1" data-topic-page>
+          <div class="skill-topic-copy uwb-step">
+            <span class="sport-step">01</span>
+            <h3>Faire fonctionner la mesure de distance</h3>
+            <p>Nous avons d’abord installé la bibliothèque DW1000 fournie par le professeur et téléversé les programmes de base sur deux cartes. La mesure était stable, à environ ±3 cm, mais toujours trop grande :</p>
+            <div class="table-wrap"><table class="test-table"><thead><tr><th>Distance réelle</th><th>Distance affichée</th><th>Erreur</th></tr></thead><tbody><tr><td>1,31 m</td><td>1,86 m</td><td>+0,55 m</td></tr><tr><td>2,06 m</td><td>2,70 m</td><td>+0,64 m</td></tr></tbody></table></div>
+            <p>L’erreur étant presque constante quelle que soit la distance, il s’agissait d’un décalage fixe et non d’un problème d’échelle : le signe d’un <strong>antenna delay</strong> non calibré (le temps de traversée de l’antenne et de l’électronique, que la puce retranche de chaque mesure).</p>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="uwb-t2" data-topic-page hidden>
+          <div class="skill-topic-copy uwb-step">
+            <span class="sport-step">02</span>
+            <h3>Calibrer l’antenna delay</h3>
+            <p>Nous avons écrit un programme de calibration dédié :</p>
+            <ul class="clean-list">
+              <li>les cartes sont placées à une distance connue (1,41 m) ;</li>
+              <li>les 10 premières mesures sont ignorées, puis le programme fait la moyenne de 50 mesures et calcule l’écart-type, le minimum et le maximum ;</li>
+              <li>il affiche l’erreur et calcule directement l’antenna delay conseillé (1 unité ≈ 4,7 mm) ;</li>
+              <li>il évalue la qualité du signal : un écart de plus de 10 dB entre la puissance totale reçue et celle du premier trajet signale des rebonds ou un obstacle, et la mesure n’est pas utilisée.</li>
+            </ul>
+            <p>Résultat : avec l’antenna delay par défaut, l’erreur était de <strong>+65 cm</strong> ; après ajustement, elle n’est plus que de <strong>−2,8 cm</strong>.</p>
+            <div class="skill-chip-row"><span>Moyenne sur 50 mesures</span><span>Écart-type</span><span>Qualité du signal</span></div>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="uwb-t3" data-topic-page hidden>
+          <div class="skill-topic-copy uwb-step">
+            <span class="sport-step">03</span>
+            <h3>Un seul programme pour les quatre anchors</h3>
+            <p>Le même programme sert pour les quatre balises : on change seulement le numéro de l’anchor (1 à 4) avant le téléversement. L’adresse de l’anchor est construite automatiquement à partir de ce numéro, ce qui permet au tag de savoir à quelle balise appartient chaque distance. Chaque anchor récupère son propre antenna delay dans un tableau.</p>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="uwb-t4" data-topic-page hidden>
+          <div class="skill-topic-copy uwb-step">
+            <span class="sport-step">04</span>
+            <h3>Corriger le tag et calculer la position</h3>
+            <p>Le programme du tag de l’année précédente ne calculait jamais la position, à cause d’un compteur d’anchors détectées mal géré. Nous avons réécrit le tag :</p>
+            <ul class="clean-list">
+              <li>il mémorise la dernière distance de chaque anchor et ignore toute distance de plus d’une seconde ;</li>
+              <li>dès que trois anchors ou plus ont une distance récente, il calcule la position : les équations des cercles sont soustraites deux à deux pour obtenir un système linéaire, résolu par moindres carrés ;</li>
+              <li>il affiche x, y et une erreur RMS, et prévient si les anchors sont alignées ;</li>
+              <li>l’affichage passe par un tampon série pour ne pas bloquer les échanges radio.</li>
+            </ul>
+            <div class="skill-chip-row"><span>Trilatération</span><span>Moindres carrés</span><span>ESP32</span></div>
+          </div>
+        </article>
+        <article class="card skill-topic-page" id="uwb-t5" data-topic-page hidden>
+          <div class="skill-topic-copy uwb-step">
+            <span class="sport-step">05</span>
+            <h3>Suite du projet</h3>
+            <p>La mesure de distance est calibrée et le programme du tag calcule la position. Les prochaines étapes : calibrer les quatre anchors une par une, puis mesurer la précision de la position sur toute la zone de test, en comparant positions réelles et positions calculées.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Compétences mobilisées</h2>
+        <p>Les pages détaillées arriveront à la fin du projet.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="card skill-card">
+          <div class="skill-icon">C1</div>
+          <h3>Concevoir</h3>
+          <p>Analyse du système à reprendre, méthode de calibration, programmes des anchors et du tag, trilatération par moindres carrés.</p>
+        </div>
+        <div class="card skill-card">
+          <div class="skill-icon">C2</div>
+          <h3>Vérifier</h3>
+          <p>Mesure à distance connue, analyse statistique, diagnostic du décalage de +65 cm et du bug de l’ancien programme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section section-soft">
+    <div class="container">
+      <article class="card conclusion-card">
+        <p class="section-kicker">Bilan provisoire</p>
+        <h2>Ce que ce projet m’apporte</h2>
+        <p>
+          Ce projet, mené en binôme et encore en cours, m’apprend à reprendre le travail d’une autre
+          équipe sans le croire sur parole : il a fallu tester, mesurer et comprendre pourquoi les
+          résultats étaient faux avant de corriger. La calibration m’a montré qu’une erreur de
+          quelques centaines de picosecondes suffit à fausser une mesure de 60 cm, et qu’une méthode
+          rigoureuse permet de descendre sous les 3 cm.
+        </p>
+      </article>
+      <p class="text-center mt-lg">
+        <a href="projects.html" class="btn btn-outline">Retour aux projets</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer site-footer">
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <a href="index.html" class="footer-name">Adam Ibrhountane</a>
+        <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Adam Ibrhountane · BUT GEII, IUT de Bordeaux</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

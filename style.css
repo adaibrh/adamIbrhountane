@@ -3844,3 +3844,5 @@ body {
 .know-more pre { font-size: 0.78rem; overflow-x: auto; }
 @media (max-width: 980px) { .know-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .know-grid { grid-template-columns: 1fr; } }
+.uwb-step { max-width: 820px; }
+.uwb-step .table-wrap { margin: 1rem 0; }

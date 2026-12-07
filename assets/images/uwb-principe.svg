@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Arial, sans-serif">
+  <defs><clipPath id="z"><rect x="150" y="70" width="660" height="400"/></clipPath></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="150" y="70" width="660" height="400" rx="10" fill="#f6f2ea" stroke="#d9cfbd" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="480" y="525" text-anchor="middle" font-size="18" fill="#6b6257">Zone de test ≈ 2,5 m × 1,5 m</text>
+  <g stroke="#1d4e6b" stroke-width="2" fill="none" opacity="0.35" clip-path="url(#z)">
+    <circle cx="150" cy="70" r="390"/><circle cx="810" cy="70" r="310"/>
+    <circle cx="150" cy="470" r="350"/><circle cx="810" cy="470" r="265"/>
+  </g>
+  <g stroke="#c0773a" stroke-width="3" stroke-dasharray="10 7">
+    <line x1="150" y1="70" x2="525" y2="300"/><line x1="810" y1="70" x2="525" y2="300"/>
+    <line x1="150" y1="470" x2="525" y2="300"/><line x1="810" y1="470" x2="525" y2="300"/>
+  </g>
+  <g font-size="20" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="110" y="40" width="80" height="60" rx="10" fill="#1d4e6b"/><text x="150" y="78">A1</text>
+    <rect x="770" y="40" width="80" height="60" rx="10" fill="#1d4e6b"/><text x="810" y="78">A2</text>
+    <rect x="110" y="440" width="80" height="60" rx="10" fill="#1d4e6b"/><text x="150" y="478">A3</text>
+    <rect x="770" y="440" width="80" height="60" rx="10" fill="#1d4e6b"/><text x="810" y="478">A4</text>
+    <circle cx="525" cy="300" r="36" fill="#c0773a"/><text x="525" y="307">Tag</text>
+  </g>
+  <g font-size="17" fill="#2b2b2b">
+    <text x="300" y="165">d1</text><text x="680" y="165">d2</text><text x="300" y="410">d3</text><text x="680" y="410">d4</text>
+  </g>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="600" fill="#1d2b36">4 anchors fixes (ESP32 + DW1000) · 1 tag mobile · position par trilatération</text>
+</svg>
