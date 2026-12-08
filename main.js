@@ -323,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!tree) return;
   const items = tree.querySelectorAll('.tree-trunk, .tree-leaf');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { items.forEach(el => el.classList.add('is-lit')); return; }
+  if (reduce) { items.forEach(el => el.classList.add('is-lit')); tree.querySelectorAll('video').forEach(v => { v.controls = true; }); return; }
   let ticking = false;
   function update() {
     ticking = false;
@@ -332,8 +332,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const y = Math.max(0, Math.min(r.height, target - r.top));
     tree.style.setProperty('--rocket-y', y + 'px');
     items.forEach(el => {
-      const top = el.getBoundingClientRect().top - r.top;
-      if (top < y - 10) el.classList.add('is-lit');
+      const er = el.getBoundingClientRect();
+      const mid = er.top - r.top + Math.min(er.height / 2, 30);
+      if (mid < y && !el.classList.contains('is-lit')) {
+        el.classList.add('is-lit');
+        const v = el.querySelector('video');
+        if (v) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
+      }
     });
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
