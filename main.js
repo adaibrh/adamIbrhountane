@@ -316,3 +316,28 @@ document.addEventListener('DOMContentLoaded', () => {
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 })();
+
+/* Arborescence des compétences : la fusée descend avec le défilement (déc. 2026) */
+(function () {
+  const tree = document.querySelector('[data-skill-tree]');
+  if (!tree) return;
+  const items = tree.querySelectorAll('.tree-trunk, .tree-leaf');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { items.forEach(el => el.classList.add('is-lit')); return; }
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const r = tree.getBoundingClientRect();
+    const target = window.innerHeight * 0.6;
+    const y = Math.max(0, Math.min(r.height, target - r.top));
+    tree.style.setProperty('--rocket-y', y + 'px');
+    items.forEach(el => {
+      const top = el.getBoundingClientRect().top - r.top;
+      if (top < y + 30) el.classList.add('is-lit');
+    });
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  window.setTimeout(() => { if (!tree.querySelector('.is-lit')) items.forEach(el => el.classList.add('is-lit')); }, 4000);
+})();

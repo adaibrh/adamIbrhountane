@@ -67,19 +67,63 @@
       <div class="section-header section-header-left">
         <p class="section-kicker">BUT GEII</p>
         <h2>Mes compétences du BUT</h2>
-        <p>Les compétences du référentiel GEII que j’ai déjà travaillées, chacune illustrée par mes projets.</p>
+        <p>Je suis en parcours ESE (électronique et systèmes embarqués) : Implanter est donc la compétence de ma spécialité. Chaque compétence est illustrée par mes projets.</p>
       </div>
       <div class="skill-topic-shell" data-topic-group>
         <div class="skill-topic-tabs" aria-label="Compétences du BUT GEII">
-          <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-concevoir" aria-expanded="true">Concevoir</button>
+          <button class="skill-topic-tab is-active" type="button" data-topic-target="topic-implanter" aria-expanded="true">Implanter <span class="tab-ese">ESE</span></button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-concevoir" aria-expanded="false">Concevoir</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-verifier" aria-expanded="false">Vérifier</button>
-          <button class="skill-topic-tab" type="button" data-topic-target="topic-implanter" aria-expanded="false">Implanter</button>
           <button class="skill-topic-tab" type="button" data-topic-target="topic-maintenir" aria-expanded="false">Maintenir</button>
+          <button class="skill-topic-tab" type="button" data-topic-target="topic-manager" aria-expanded="false">Manager</button>
         </div>
-<article class="card skill-topic-page is-active" id="topic-concevoir" data-topic-page>
+<article class="card skill-topic-page is-active" id="topic-implanter" data-topic-page>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
                     <span class="sport-step">01</span>
+                    <h3>Implanter et fabriquer une carte électronique <span class="ese-badge">Mon parcours ESE</span></h3>
+                    <p>
+                      Implanter, c’est passer du fichier KiCad à une carte qui fonctionne vraiment :
+                      préparer le circuit imprimé, percer, placer et souder les composants, puis contrôler
+                      la carte avant de la mettre sous tension.
+                    </p>
+                    <p>
+                      Sur le kart à hélice, j’ai réalisé la carte de A à Z : PCB, perçage, soudure et essais.
+                      Sur le robot mini-sumo, j’ai percé la carte et soudé les composants CMS, puis intégré
+                      les capteurs sur le châssis. Les capteurs de sol CNY70 ont été implantés sur un module
+                      dédié, fixé sous le robot, après avoir dimensionné leurs résistances (180 Ω et 3,9 kΩ).
+                    </p>
+                    <ul class="clean-list">
+                      <li>Soudure traversante et CMS.</li>
+                      <li>Contrôle visuel et au multimètre avant la première mise sous tension.</li>
+                      <li>Intégration mécanique des capteurs et des connecteurs sur le robot.</li>
+                    </ul>
+                    <p>
+                      Une fois la carte fabriquée, je dois prouver qu’elle fait ce qui est demandé : sur le
+                      robot sumo, chaque capteur CNY70 a été testé sur surface blanche et noire, et chaque bloc
+                      contrôlé au multimètre et à l’oscilloscope avant d’assembler le robot complet.
+                    </p>
+                    <div class="ref-box">
+                      <p class="ref-title">Ce que dit le référentiel</p>
+                      <ul class="ref-list"><li><span class="ref-code">I3.1</span>J’exécute la fabrication, l’installation et la mise en service d’un système : perçage, soudure et câblage des cartes du kart et du robot sumo.</li><li><span class="ref-code">I3.2</span>Je prouve la conformité du système : essais des capteurs et contrôles avant la première mise sous tension.</li></ul>
+                    </div>
+                  </div>
+                  <div class="technical-image-strip">
+                    <figure>
+                      <img src="assets/images/rms-carte-soudee.jpg" alt="Carte du robot mini-sumo avec les composants CMS soudés">
+                      <figcaption>Carte du robot mini-sumo, composants CMS soudés</figcaption>
+                    </figure>
+                    <figure>
+                      <img src="assets/images/kah-verifier-emetteur-pcb-arriere.jpg" alt="Face arrière de la carte émetteur du kart à hélice après soudure">
+                      <figcaption>Carte émetteur du kart, côté soudures</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+<article class="card skill-topic-page" id="topic-concevoir" data-topic-page hidden>
+                <div class="skill-topic-layout">
+                  <div class="skill-topic-copy">
+                    <span class="sport-step">02</span>
                     <h3>Concevoir une solution technique</h3>
                     <p>
                       Concevoir, pour moi, ce n’est pas seulement dessiner un schéma. C’est d’abord
@@ -126,6 +170,11 @@
                         <a href="concevoirrobotsumo.html" class="btn btn-outline">Voir en détail</a>
                       </article>
                     </div>
+                  
+                    <div class="ref-box">
+                      <p class="ref-title">Ce que dit le référentiel</p>
+                      <ul class="ref-list"><li><span class="ref-code">C.1</span>J’identifie les fonctions demandées à la lecture du cahier des charges.</li><li><span class="ref-code">C.2</span>Je propose une solution technique pour répondre à une fonction.</li><li><span class="ref-code">C.3</span>J’affine la solution grâce à une maquette numérique ou matérielle.</li><li><span class="ref-code">C.4</span>Je rédige un dossier de conception et de fabrication.</li></ul>
+                    </div>
                   </div>
 
                   <div class="skill-proof-strip">
@@ -149,7 +198,7 @@
 <article class="card skill-topic-page" id="topic-verifier" data-topic-page hidden>
                 <div class="skill-topic-layout">
                   <div class="skill-topic-copy">
-                    <span class="sport-step">02</span>
+                    <span class="sport-step">03</span>
                     <h3>Vérifier et statuer sur la conformité</h3>
                     <p>
                       Vérifier consiste à prouver que le système répond réellement au besoin. J’ai appris
@@ -196,6 +245,11 @@
                         <a href="verifierrobotsumo.html" class="btn btn-outline">Voir en détail</a>
                       </article>
                     </div>
+                  
+                    <div class="ref-box">
+                      <p class="ref-title">Ce que dit le référentiel</p>
+                      <ul class="ref-list"><li><span class="ref-code">V.1</span>J’applique, j’élabore et je rédige une procédure d’essais.</li><li><span class="ref-code">V.2</span>J’identifie et je corrige les non-conformités d’un prototype.</li></ul>
+                    </div>
                   </div>
 
                   <div class="technical-image-strip">
@@ -216,41 +270,7 @@
                   </div>
                 </div>
               </article>
-<article class="card skill-topic-page" id="topic-implanter" data-topic-page hidden>
-                <div class="skill-topic-layout">
-                  <div class="skill-topic-copy">
-                    <span class="sport-step">03</span>
-                    <h3>Implanter et fabriquer une carte électronique</h3>
-                    <p>
-                      Implanter, c’est passer du fichier KiCad à une carte qui fonctionne vraiment :
-                      préparer le circuit imprimé, percer, placer et souder les composants, puis contrôler
-                      la carte avant de la mettre sous tension.
-                    </p>
-                    <p>
-                      Sur le kart à hélice, j’ai réalisé la carte de A à Z : PCB, perçage, soudure et essais.
-                      Sur le robot mini-sumo, j’ai percé la carte et soudé les composants CMS, puis intégré
-                      les capteurs sur le châssis. Les capteurs de sol CNY70 ont été implantés sur un module
-                      dédié, fixé sous le robot, après avoir dimensionné leurs résistances (180 Ω et 3,9 kΩ).
-                    </p>
-                    <ul class="clean-list">
-                      <li>Soudure traversante et CMS.</li>
-                      <li>Contrôle visuel et au multimètre avant la première mise sous tension.</li>
-                      <li>Intégration mécanique des capteurs et des connecteurs sur le robot.</li>
-                    </ul>
-                  </div>
-                  <div class="technical-image-strip">
-                    <figure>
-                      <img src="assets/images/rms-carte-soudee.jpg" alt="Carte du robot mini-sumo avec les composants CMS soudés">
-                      <figcaption>Carte du robot mini-sumo, composants CMS soudés</figcaption>
-                    </figure>
-                    <figure>
-                      <img src="assets/images/kah-verifier-emetteur-pcb-arriere.jpg" alt="Face arrière de la carte émetteur du kart à hélice après soudure">
-                      <figcaption>Carte émetteur du kart, côté soudures</figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </article>
-        <article class="card skill-topic-page" id="topic-maintenir" data-topic-page hidden>
+<article class="card skill-topic-page" id="topic-maintenir" data-topic-page hidden>
           <div class="skill-topic-copy" style="max-width: 820px;">
             <span class="sport-step">04</span>
             <h3>Maintenir un système <span class="soon-badge">À venir</span></h3>
@@ -260,6 +280,30 @@
               en sécurité. Je n’ai pas encore appliqué cette compétence sur un vrai système ; elle sera
               développée dans la suite de ma formation.
             </p>
+          
+                    <div class="ref-box">
+                      <p class="ref-title">Ce que dit le référentiel</p>
+                      <ul class="ref-list"><li><span class="ref-code">M.1</span>J’applique une opération de maintenance préventive, corrective ou améliorative.</li><li><span class="ref-code">M.2</span>Je rédige la procédure de maintenance d’un système.</li></ul>
+                    </div>
+                  </div>
+        </article>
+<article class="card skill-topic-page" id="topic-manager" data-topic-page hidden>
+          <div class="skill-topic-copy" style="max-width: 820px;">
+            <span class="sport-step">05</span>
+            <h3>Manager un projet</h3>
+            <p>
+              Manager, c’est tout ce qui entoure la technique et permet au projet d’avancer : écrire
+              des documents clairs, gérer un budget et faire des choix responsables.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Documents :</strong> dossier de conception du robot sumo rédigé en équipe, mini-rapport d’avancement du projet UWB, et mon cyber CV en vidéo.</li>
+              <li><strong>Budget :</strong> le robot sumo devait tenir dans 120 € HT. Chaque composant a été choisi en comparant aussi les prix, par exemple le capteur VL53L3CX à 8,25 € au lieu de 14,79 € pour le VL53L4CD.</li>
+            </ul>
+            <p class="ref-note">D’autres exemples viendront compléter cette partie.</p>
+                    <div class="ref-box">
+                      <p class="ref-title">Ce que dit le référentiel</p>
+                      <ul class="ref-list"><li><span class="ref-code">G.1</span>Je rédige et j’archive des documents professionnels (e-mails, présentations, comptes rendus, rapports) en plusieurs langues.</li><li><span class="ref-code">G.2</span>J’effectue des tâches administratives : passer une commande, demander un devis, gérer un budget.</li><li><span class="ref-code">G.3</span>Je privilégie une démarche éthique face aux enjeux économiques, réglementaires et environnementaux.</li></ul>
+                    </div>
           </div>
         </article>
       </div>

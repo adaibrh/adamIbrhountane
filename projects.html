@@ -40,16 +40,19 @@
   <div class="container">
     <p class="subtitle">Réalisations</p>
     <h1>Mes projets</h1>
-    <p class="tagline">Les projets menés pendant ma formation en BUT GEII : SAÉ en équipe, travaux d’informatique industrielle et projets personnels.</p>
+    <p class="tagline">Les projets réalisés à l’IUT, puis ceux que je mène de mon côté.</p>
   </div>
 </header>
 
-<!-- PROJETS -->
+<!-- PROJETS IUT -->
 <section class="section">
   <div class="container">
-
-    <div class="cards-grid projects-grid">
-
+    <div class="section-header section-header-left">
+      <p class="section-kicker">À l’IUT</p>
+      <h2>Projets de formation</h2>
+      <p>Réalisés dans le cadre du BUT GEII : les <strong>SAÉ</strong> sont des projets en équipe notés, le <strong>projet tuteuré</strong> se fait en binôme hors des heures de cours, et l’<strong>AOP</strong> est un projet court d’informatique industrielle.</p>
+    </div>
+    <div class="projects-compact">
       <a href="robotsumo.html" class="card project-card">
         <div class="project-card-media">
           <img src="assets/images/rms-robot-taurus.jpg" alt="Le robot mini-sumo Taurus assemblé">
@@ -61,7 +64,6 @@
           <ul class="project-tech"><li>ATmega328P</li><li>KiCad</li><li>VL53L3CX</li><li>C++</li></ul>
         </div>
       </a>
-
       <a href="uwb.html" class="card project-card">
         <div class="project-card-media">
           <img src="assets/images/uwb-principe.svg" alt="Principe de la radiolocalisation UWB : quatre anchors et un tag">
@@ -73,19 +75,6 @@
           <ul class="project-tech"><li>ESP32</li><li>DW1000</li><li>C++</li><li>Calibration</li></ul>
         </div>
       </a>
-
-      <a href="thermometre.html" class="card project-card">
-        <div class="project-card-media">
-          <img src="assets/images/tdb-cover-thermometre-reel.png" alt="Thermomètre de bain">
-        </div>
-        <div class="project-card-content">
-          <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Électronique analogique</li></ul>
-          <h3>Thermomètre de bain</h3>
-          <p>Carte qui mesure la température de l’eau, la compare à deux seuils et allume la LED correspondant à l’état du bain.</p>
-          <ul class="project-tech"><li>LM35DZ</li><li>MCP6002</li><li>KiCad</li></ul>
-        </div>
-      </a>
-
       <a href="kart.html" class="card project-card">
         <div class="project-card-media">
           <img src="assets/images/kah_cover.png" alt="Kart à hélice">
@@ -97,7 +86,17 @@
           <ul class="project-tech"><li>ATmega328P</li><li>IR NEC</li><li>PWM</li></ul>
         </div>
       </a>
-
+      <a href="thermometre.html" class="card project-card">
+        <div class="project-card-media">
+          <img src="assets/images/tdb-cover-thermometre-reel.png" alt="Thermomètre de bain">
+        </div>
+        <div class="project-card-content">
+          <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Électronique analogique</li></ul>
+          <h3>Thermomètre de bain</h3>
+          <p>Carte qui mesure la température de l’eau, la compare à deux seuils et allume la LED correspondant à l’état du bain.</p>
+          <ul class="project-tech"><li>LM35DZ</li><li>MCP6002</li><li>KiCad</li></ul>
+        </div>
+      </a>
       <a href="arduino.html" class="card project-card">
         <div class="project-card-media">
           <img src="assets/images/arduino-schema.jpg" alt="Principe du jeu Arduino Piano Tiles">
@@ -109,7 +108,19 @@
           <ul class="project-tech"><li>Arduino</li><li>C++</li><li>Écran TFT</li></ul>
         </div>
       </a>
+    </div>
+  </div>
+</section>
 
+<!-- PROJETS PERSO -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-header section-header-left">
+      <p class="section-kicker">En dehors des cours</p>
+      <h2>Projets personnels</h2>
+      <p>Des montages que je réalise de ma propre initiative, pour approfondir ce que je vois en cours.</p>
+    </div>
+    <div class="projects-compact">
       <a href="trigger-schmitt-rc.html" class="card project-card">
         <div class="project-card-media">
           <img src="assets/images/trigger-schmitt-oscillo.jpg" alt="Trigger de Schmitt avec circuit RC">
@@ -121,9 +132,7 @@
           <ul class="project-tech"><li>LM741</li><li>Circuit RC</li><li>Oscilloscope</li></ul>
         </div>
       </a>
-
     </div>
-
   </div>
 </section>
 

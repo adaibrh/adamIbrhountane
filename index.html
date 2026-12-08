@@ -43,39 +43,95 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero home-hero home-hero-text">
+  <section class="hero home-hero">
     <div class="container">
-
       <div class="hero-content">
-
         <div class="hero-text">
-          <p class="subtitle">Étudiant en BUT GEII · IUT de Bordeaux</p>
-
+          <p class="subtitle">Étudiant en BUT GEII, parcours ESE · IUT de Bordeaux</p>
           <h1>Adam Ibrhountane</h1>
-
           <p class="tagline">
-            J’aime comprendre ce qu’il y a derrière les écrans : je conçois des cartes
-            électroniques, je les programme et je les teste jusqu’à ce qu’elles marchent.
+            Après un baccalauréat scientifique obtenu au Maroc, j’ai choisi le BUT GEII pour
+            acquérir des compétences que je veux mettre au service de l’aéronautique.
           </p>
-
+          <p class="hero-intro">
+            J’ai découvert les systèmes embarqués en première année et j’ai tout de suite accroché,
+            surtout pour leurs applications concrètes. L’aéronautique m’attire parce qu’on y touche
+            sans cesse à l’inconnu, jusqu’à l’espace, et que le domaine évolue en permanence.
+          </p>
           <p class="hero-status">
             <span class="status-dot" aria-hidden="true"></span>
             Je recherche un stage de 12 semaines, du 12 avril au 2 juillet 2027
           </p>
-
           <div class="hero-cta">
             <a href="projects.html" class="btn btn-primary">Voir mes projets</a>
             <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener" class="btn btn-outline">Télécharger mon CV</a>
             <a href="contact.html" class="btn btn-ghost">Me contacter</a>
           </div>
         </div>
-
-
+        <div class="hero-image">
+          <figure class="hero-space-portrait">
+            <img src="assets/images/photo-accueil-detouree.png" alt="Portrait d’Adam Ibrhountane">
+          </figure>
+        </div>
       </div>
-
     </div>
   </section>
 
+
+  <!-- Compétences clés : arborescence spatiale -->
+  <section class="skill-space" id="competences-cles">
+    <div class="space-planet space-planet-a" aria-hidden="true"></div>
+    <div class="space-planet space-planet-b" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header section-header-left">
+        <p class="section-kicker">Savoir-faire</p>
+        <h2>Mes compétences clés</h2>
+        <p>Quatre domaines, et ce que je sais faire concrètement dans chacun.</p>
+      </div>
+      <div class="skill-tree" data-skill-tree>
+        <div class="tree-track" aria-hidden="true"><span class="tree-track-fill"></span></div>
+        <div class="tree-rocket" aria-hidden="true">
+          <svg viewBox="0 0 40 80" width="34" height="68"><path d="M20 2c9 10 13 24 13 38v18H7V40C7 26 11 12 20 2z" fill="#f4f1ea"/><circle cx="20" cy="30" r="6" fill="#2f6f9a" stroke="#0b1a33" stroke-width="2"/><path d="M7 46l-6 14v8l6-6zM33 46l6 14v8l-6-6z" fill="#e08a45"/><path d="M13 58h14l-3 8h-8z" fill="#c9c3b8"/><path class="rocket-flame" d="M15 66c1 6 3 10 5 12 2-2 4-6 5-12z" fill="#ffb347"/></svg>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-trunk"><span class="tree-num">01</span><h3>Électronique</h3></div>
+          <ul class="tree-leaves">
+            <li class="tree-leaf"><h4>Conception de schémas</h4><p>Traduire un besoin en schéma électrique sous KiCad, bloc par bloc.</p></li>
+            <li class="tree-leaf"><h4>Routage de PCB</h4><p>Placer les composants et tracer les pistes d’une carte double face sous KiCad.</p></li>
+            <li class="tree-leaf"><h4>Dimensionnement de composants</h4><p>Calculer résistances, courants et tensions pour choisir chaque composant.</p></li>
+          </ul>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-trunk"><span class="tree-num">02</span><h3>Informatique embarquée</h3></div>
+          <ul class="tree-leaves">
+            <li class="tree-leaf"><h4>Programmation C / C++</h4><p>La stratégie du robot sumo et le calcul de position du projet UWB.</p></li>
+            <li class="tree-leaf"><h4>Python</h4><p>Scripts de calcul et de traitement de mesures.</p></li>
+            <li class="tree-leaf"><h4>Cartes et microcontrôleurs</h4><p>STM32, ESP32, Arduino (ATmega328P) et Raspberry Pi.</p></li>
+          </ul>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-trunk"><span class="tree-num">03</span><h3>Fabrication</h3></div>
+          <ul class="tree-leaves">
+            <li class="tree-leaf"><h4>Perçage</h4><p>Percer le circuit imprimé avant de placer les composants traversants.</p><figure class="tree-media"><img src="assets/images/kah-verifier-emetteur-pcb-arriere.jpg" alt="Face arrière de la carte du kart, percée et soudée" loading="lazy"><figcaption>Carte du kart à hélice, côté soudures</figcaption></figure></li>
+            <li class="tree-leaf"><h4>Soudure</h4><p>Souder les composants CMS et traversants, puis contrôler chaque soudure.</p><figure class="tree-media"><img src="assets/images/rms-carte-soudee.jpg" alt="Carte du robot mini-sumo avec ses composants CMS soudés" loading="lazy"><figcaption>Carte du robot sumo, CMS soudés</figcaption></figure></li>
+            <li class="tree-leaf"><h4>Câblage</h4><p>Relier capteurs, moteurs et cartes, d’abord sur breadboard puis sur le robot.</p><figure class="tree-media"><img src="assets/images/rms-derisquage-pont-en-h.jpg" alt="Câblage du pont en H et des moteurs du robot sumo" loading="lazy"><figcaption>Câblage du pont en H et des moteurs</figcaption></figure></li>
+          </ul>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-trunk"><span class="tree-num">04</span><h3>Mesure et vérification</h3></div>
+          <ul class="tree-leaves">
+            <li class="tree-leaf"><h4>Oscilloscope</h4><p>Observer un signal dans le temps pour vérifier une trame ou un rapport cyclique.</p></li>
+            <li class="tree-leaf"><h4>Analyseur de spectre</h4><p>Voir de quelles fréquences un signal est composé.</p></li>
+            <li class="tree-leaf"><h4>Analyseur de réseau (VNA)</h4><p>Mesurer le comportement d’un composant sur une plage de fréquences.</p></li>
+            <li class="tree-leaf"><h4>Protocoles de test</h4><p>Écrire un essai, le mener et conclure : conforme ou non conforme.</p></li>
+          </ul>
+        </div>
+      </div>
+      <p class="section-cta section-cta-left">
+        <a href="skills.html" class="link-arrow link-arrow-light">Voir le détail de mes compétences BUT →</a>
+      </p>
+    </div>
+  </section>
 
   <!-- Projets -->
   <section class="section section-soft">
@@ -123,34 +179,6 @@
     </div>
   </section>
 
-  <!-- Compétences clés -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header section-header-left">
-        <p class="section-kicker">Savoir-faire</p>
-        <h2>Compétences clés</h2>
-      </div>
-
-      <div class="skills-overview">
-        <div class="skills-group">
-          <h3>Électronique</h3>
-          <ul class="chip-list"><li>Conception de schémas</li><li>Routage PCB (KiCad)</li><li>Dimensionnement de composants</li><li>Amplificateurs opérationnels</li></ul>
-        </div>
-        <div class="skills-group">
-          <h3>Informatique embarquée</h3>
-          <ul class="chip-list"><li>C / C++</li><li>STM32</li><li>ATmega328P / Arduino</li><li>ESP32</li><li>PWM, I2C, interruptions</li><li>Python</li></ul>
-        </div>
-        <div class="skills-group">
-          <h3>Mesure et vérification</h3>
-          <ul class="chip-list"><li>Oscilloscope</li><li>Analyseur de spectre</li><li>Soudure CMS</li><li>Protocoles de test</li></ul>
-        </div>
-      </div>
-
-      <p class="section-cta section-cta-left">
-        <a href="skills.html" class="link-arrow">Voir toutes mes compétences →</a>
-      </p>
-    </div>
-  </section>
 
   <!-- Appel à l'action -->
   <section class="cta-band">
