@@ -3977,3 +3977,8 @@ body.cybercv-open { overflow: hidden; }
 @media (max-width: 860px) { .projects-compact { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .projects-compact .project-card { grid-template-columns: 105px minmax(0, 1fr); } }
 .projects-compact img[src$=".svg"] { object-fit: contain; }
+.hero-space-scene { display: grid; place-items: center; }
+.scene-planet { position: absolute; width: 46%; aspect-ratio: 1; right: -12%; bottom: -10%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9fd0ff, #2f6f9a 60%, #173b5c); opacity: 0.9; }
+.scene-rocket { position: relative; transform: rotate(28deg); filter: drop-shadow(0 0 18px rgba(255, 179, 71, 0.55)); animation: scene-float 4s ease-in-out infinite; }
+@keyframes scene-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@media (prefers-reduced-motion: reduce) { .scene-rocket { animation: none; } }
