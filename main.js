@@ -328,16 +328,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function update() {
     ticking = false;
     const r = tree.getBoundingClientRect();
-    const target = window.innerHeight * 0.6;
+    const target = window.innerHeight * 0.55;
     const y = Math.max(0, Math.min(r.height, target - r.top));
     tree.style.setProperty('--rocket-y', y + 'px');
     items.forEach(el => {
       const top = el.getBoundingClientRect().top - r.top;
-      if (top < y + 30) el.classList.add('is-lit');
+      if (top < y - 10) el.classList.add('is-lit');
     });
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
-  window.setTimeout(() => { if (!tree.querySelector('.is-lit')) items.forEach(el => el.classList.add('is-lit')); }, 4000);
 })();
