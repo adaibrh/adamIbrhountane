@@ -345,3 +345,17 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', update);
   update();
 })();
+
+/* En-tête vidéo : bouton pause, et pas de lecture automatique si l'utilisateur limite les animations */
+(function () {
+  const v = document.querySelector('.video-hero-media');
+  const b = document.querySelector('[data-hero-toggle]');
+  if (!v || !b) return;
+  function sync() {
+    b.classList.toggle('is-paused', v.paused);
+    b.setAttribute('aria-label', v.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', () => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } else { v.pause(); } });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+})();

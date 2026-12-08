@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="style.css?v=20261208">
+  <link rel="stylesheet" href="style.css?v=20261208b">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -42,40 +42,30 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero home-hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <p class="subtitle">Étudiant en BUT GEII, parcours ESE · IUT de Bordeaux</p>
-          <h1>Adam Ibrhountane</h1>
-          <p class="tagline">
-            Après un baccalauréat scientifique obtenu au Maroc, j’ai choisi le BUT GEII pour
-            acquérir des compétences que je veux mettre au service de l’aéronautique.
-          </p>
-          <p class="hero-intro">
-            J’ai découvert les systèmes embarqués en première année et j’ai tout de suite accroché,
-            surtout pour leurs applications concrètes. L’aéronautique m’attire parce qu’on y touche
-            sans cesse à l’inconnu, jusqu’à l’espace, et que le domaine évolue en permanence.
-          </p>
-          <p class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            Je recherche un stage de 12 semaines, du 12 avril au 2 juillet 2027
-          </p>
-          <div class="hero-cta">
-            <a href="projects.html" class="btn btn-primary">Voir mes projets</a>
-            <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener" class="btn btn-outline">Télécharger mon CV</a>
-            <a href="contact.html" class="btn btn-ghost">Me contacter</a>
-          </div>
-        </div>
-        <div class="hero-image">
-          <div class="hero-space-portrait hero-space-scene" aria-hidden="true">
-            <span class="scene-planet"></span>
-            <svg class="scene-rocket" viewBox="0 0 40 80" width="96" height="192"><path d="M20 2c9 10 13 24 13 38v18H7V40C7 26 11 12 20 2z" fill="#f4f1ea"/><circle cx="20" cy="30" r="6" fill="#2f6f9a" stroke="#0b1a33" stroke-width="2"/><path d="M7 46l-6 14v8l6-6zM33 46l6 14v8l-6-6z" fill="#e08a45"/><path d="M13 58h14l-3 8h-8z" fill="#c9c3b8"/><path class="rocket-flame" d="M15 66c1 6 3 10 5 12 2-2 4-6 5-12z" fill="#ffb347"/></svg>
-          </div>
-        </div>
+  <!-- Hero Section : vidéo plein écran -->
+  <section class="video-hero" aria-label="Présentation">
+    <video class="video-hero-media" src="assets/videos/hero-intro.mp4" poster="assets/videos/hero-intro.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="video-hero-shade" aria-hidden="true"></div>
+    <div class="container video-hero-inner">
+      <p class="subtitle">Étudiant en BUT GEII, parcours ESE · IUT de Bordeaux</p>
+      <h1>Adam Ibrhountane</h1>
+      <p class="video-hero-text">
+        J’ai découvert les systèmes embarqués en première année et j’ai tout de suite accroché,
+        surtout pour leurs applications concrètes. L’aéronautique m’attire parce qu’on y touche
+        sans cesse à l’inconnu, jusqu’à l’espace, et que le domaine évolue en permanence.
+      </p>
+      <p class="hero-status hero-status-dark">
+        <span class="status-dot" aria-hidden="true"></span>
+        Je recherche un stage de 12 semaines, du 12 avril au 2 juillet 2027
+      </p>
+      <div class="hero-cta">
+        <a href="projects.html" class="btn btn-light">Voir mes projets</a>
+        <a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener" class="btn btn-outline-light">Télécharger mon CV</a>
       </div>
     </div>
+    <button type="button" class="video-hero-toggle" aria-label="Mettre la vidéo en pause" data-hero-toggle>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect class="ico-pause" x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect class="ico-pause" x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/><path class="ico-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+    </button>
   </section>
 
 
@@ -151,10 +141,10 @@
             <img src="assets/images/rms-robot-taurus.jpg" alt="Le robot mini-sumo Taurus assemblé">
           </div>
           <div class="project-card-content">
-            <ul class="project-tags"><li class="tag-type">SAÉ</div></li><li>Systèmes embarqués · en cours</div></li></ul>
+            <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Systèmes embarqués · en cours</li></ul>
             <h3>Robot mini-sumo autonome</h3>
             <p>Robot de 10 × 10 cm qui détecte son adversaire avec des capteurs temps de vol et le pousse hors du cercle.</p>
-            <ul class="project-tech"><li>ATmega328P</div></li><li>KiCad</div></li><li>VL53L3CX</div></li><li>C++</div></li></ul>
+            <ul class="project-tech"><li>ATmega328P</li><li>KiCad</li><li>VL53L3CX</li><li>C++</li></ul>
           </div>
         </a>
 
@@ -164,10 +154,10 @@
             <img src="assets/images/kah_cover.png" alt="Kart à hélice">
           </div>
           <div class="project-card-content">
-            <ul class="project-tags"><li class="tag-type">SAÉ</div></li><li>Systèmes embarqués</div></li></ul>
+            <ul class="project-tags"><li class="tag-type">SAÉ</li><li>Systèmes embarqués</li></ul>
             <h3>Kart à hélice télécommandé</h3>
             <p>Récepteur embarqué qui décode des trames infrarouges NEC et pilote le moteur, la direction et le klaxon du kart.</p>
-            <ul class="project-tech"><li>ATmega328P</div></li><li>IR NEC</div></li><li>PWM</div></li></ul>
+            <ul class="project-tech"><li>ATmega328P</li><li>IR NEC</li><li>PWM</li></ul>
           </div>
         </a>
 
@@ -202,11 +192,11 @@
         <p>Étudiant en BUT GEII à l’IUT de Bordeaux. Je recherche un stage d’avril à juillet 2027, puis une alternance pour ma 3e année.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></div></li>
-        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></li>
-        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></div></li>
-        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></div></li>
-        <li><a href="contact.html">Contact</a></div></li>
+        <li><a href="mailto:adam.ibrhountane@etu.u-bordeaux.fr">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adam-ibrhountane-b34b98396" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/adaibrh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/documents/cv-adam-ibrhountane.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
     <div class="container footer-bottom">
@@ -214,7 +204,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261208"></script>
+  <script src="main.js?v=20261208b"></script>
 
 </body>
 </html>
