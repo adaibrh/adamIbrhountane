@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=20261208e">
+  <link rel="stylesheet" href="style.css?v=20261210a">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -103,10 +103,6 @@
                       robot sumo, chaque capteur CNY70 a été testé sur surface blanche et noire, et chaque bloc
                       contrôlé au multimètre et à l’oscilloscope avant d’assembler le robot complet.
                     </p>
-                    <div class="ref-box">
-                      <p class="ref-title">Ce que dit le référentiel</p>
-                      <ul class="ref-list"><li><span class="ref-code">I3.1</span>J’exécute la fabrication, l’installation et la mise en service d’un système : perçage, soudure et câblage des cartes du kart et du robot sumo.</li><li><span class="ref-code">I3.2</span>Je prouve la conformité du système : essais des capteurs et contrôles avant la première mise sous tension.</li></ul>
-                    </div>
                   </div>
                   <div class="technical-image-strip">
                     <figure>
@@ -169,11 +165,6 @@
                         </div>
                         <a href="concevoirrobotsumo.html" class="btn btn-outline">Voir en détail</a>
                       </article>
-                    </div>
-                  
-                    <div class="ref-box">
-                      <p class="ref-title">Ce que dit le référentiel</p>
-                      <ul class="ref-list"><li><span class="ref-code">C.1</span>J’identifie les fonctions demandées à la lecture du cahier des charges.</li><li><span class="ref-code">C.2</span>Je propose une solution technique pour répondre à une fonction.</li><li><span class="ref-code">C.3</span>J’affine la solution grâce à une maquette numérique ou matérielle.</li><li><span class="ref-code">C.4</span>Je rédige un dossier de conception et de fabrication.</li></ul>
                     </div>
                   </div>
 
@@ -245,11 +236,6 @@
                         <a href="verifierrobotsumo.html" class="btn btn-outline">Voir en détail</a>
                       </article>
                     </div>
-                  
-                    <div class="ref-box">
-                      <p class="ref-title">Ce que dit le référentiel</p>
-                      <ul class="ref-list"><li><span class="ref-code">V.1</span>J’applique, j’élabore et je rédige une procédure d’essais.</li><li><span class="ref-code">V.2</span>J’identifie et je corrige les non-conformités d’un prototype.</li></ul>
-                    </div>
                   </div>
 
                   <div class="technical-image-strip">
@@ -280,11 +266,6 @@
               en sécurité. Je n’ai pas encore appliqué cette compétence sur un vrai système ; elle sera
               développée dans la suite de ma formation.
             </p>
-          
-                    <div class="ref-box">
-                      <p class="ref-title">Ce que dit le référentiel</p>
-                      <ul class="ref-list"><li><span class="ref-code">M.1</span>J’applique une opération de maintenance préventive, corrective ou améliorative.</li><li><span class="ref-code">M.2</span>Je rédige la procédure de maintenance d’un système.</li></ul>
-                    </div>
                   </div>
         </article>
 <article class="card skill-topic-page" id="topic-manager" data-topic-page hidden>
@@ -300,10 +281,6 @@
               <li><strong>Budget :</strong> le robot sumo devait tenir dans 120 € HT. Chaque composant a été choisi en comparant aussi les prix, par exemple le capteur VL53L3CX à 8,25 € au lieu de 14,79 € pour le VL53L4CD.</li>
             </ul>
             <p class="ref-note">D’autres exemples viendront compléter cette partie.</p>
-                    <div class="ref-box">
-                      <p class="ref-title">Ce que dit le référentiel</p>
-                      <ul class="ref-list"><li><span class="ref-code">G.1</span>Je rédige et j’archive des documents professionnels (e-mails, présentations, comptes rendus, rapports) en plusieurs langues.</li><li><span class="ref-code">G.2</span>J’effectue des tâches administratives : passer une commande, demander un devis, gérer un budget.</li><li><span class="ref-code">G.3</span>Je privilégie une démarche éthique face aux enjeux économiques, réglementaires et environnementaux.</li></ul>
-                    </div>
           </div>
         </article>
       </div>
@@ -320,23 +297,19 @@
       </div>
       <div class="know-grid">
         <article class="card know-card">
-          <h3>Programmer en C / Arduino</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span><h3>Programmer en C / Arduino</h3></div>
+          <p class="know-lede">Une horloge d’échecs complète sur Arduino, pilotée par une logique d’états qui ne bloque jamais le microcontrôleur.</p>
+          <div class="skill-chip-row know-tools"><span>Arduino</span><span>C / C++</span><span>millis()</span><span>Variables d’état</span><span>Entrées numériques</span><span>Affichage</span></div>
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Programmer en C / Arduino</h4>
+<p>
                       La programmation Arduino m’a permis de passer d’un comportement attendu à un
                       programme structuré. Pour l’horloge d’échecs, il fallait gérer deux joueurs,
                       deux boutons, deux temps restants, un affichage et un changement d’état à chaque
                       appui. L’intérêt du projet était de faire fonctionner une logique complète sans
                       bloquer le microcontrôleur.
                     </p>
-          <div class="skill-chip-row">
-                      <span>Entrées numériques</span>
-                      <span>Variables d’état</span>
-                      <span>millis()</span>
-                      <span>Affichage</span>
-                    </div>
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Programmer en C / Arduino</h4>
             <p>
                       J’ai donc utilisé une logique d’états : joueur 1 actif, joueur 2 actif, pause,
                       fin de partie. La fonction <code>millis()</code> permettait de calculer le temps
@@ -365,17 +338,19 @@ if (boutonJoueur1Appuye) {
           </details>
         </article>
         <article class="card know-card">
-          <h3>Systèmes embarqués STM32</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg></span><h3>Systèmes embarqués STM32</h3></div>
+          <p class="know-lede">Programmer un microcontrôleur industriel, jusqu’à piloter et superviser un moteur à courant continu.</p>
+          <div class="skill-chip-row know-tools"><span>STM32CubeMX</span><span>Keil</span><span>HAL</span><span>GPIO</span><span>PWM</span><span>SPI / I2C</span><span>ADC</span><span>UART</span></div>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Programmer des systèmes embarqués STM32</h4>
+<p>
                       Les TP STM32 m’ont permis de découvrir une programmation plus proche de l’industrie :
                       configuration avec STM32CubeMX, développement sous Keil, utilisation de la HAL et
                       gestion de périphériques variés. J’ai travaillé sur les GPIO, interruptions, PWM,
                       SPI, I2C, ADC et UART.
                     </p>
-          
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Programmer des systèmes embarqués STM32</h4>
             <p>
                       Le projet final consistait à piloter et superviser un moteur à courant continu.
                       Cela m’a demandé de relier la partie logicielle à un phénomène physique : mesurer,
@@ -392,17 +367,19 @@ if (boutonJoueur1Appuye) {
           </details>
         </article>
         <article class="card know-card">
-          <h3>Schéma et PCB</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><circle cx="16" cy="15" r="1.5"/><path d="M9.5 9H13l3 3v1.5M8 10.5V15h6.5"/></svg></span><h3>Schéma et PCB</h3></div>
+          <p class="know-lede">Du schéma électrique au routage de la carte, en tenant compte du placement réel et des contraintes mécaniques.</p>
+          <div class="skill-chip-row know-tools"><span>KiCad</span><span>ISIS</span><span>ARES</span><span>Double face</span></div>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Concevoir un schéma et router une carte (KiCad, ISIS/ARES)</h4>
+<p>
                       Avec ISIS et ARES, j’ai travaillé la continuité entre conception et fabrication.
                       Le schéma sous ISIS permet de représenter le fonctionnement électrique, tandis
                       que le routage sous ARES oblige à prendre en compte le placement réel, les pistes,
                       les connecteurs et les contraintes mécaniques.
                     </p>
-          
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Concevoir un schéma et router une carte (KiCad, ISIS/ARES)</h4>
             <p>
                       Sur le robot mini-sumo, je suis passé à KiCad : j’ai réalisé l’essentiel du schéma
                       électrique et routé le PCB de la carte, en version CMS pour tenir dans un châssis de 10 × 10 cm.
@@ -427,17 +404,19 @@ if (boutonJoueur1Appuye) {
           </details>
         </article>
         <article class="card know-card">
-          <h3>Électronique analogique</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></span><h3>Électronique analogique</h3></div>
+          <p class="know-lede">Observer un signal, mesurer une grandeur et expliquer le comportement d’un montage.</p>
+          <div class="skill-chip-row know-tools"><span>Oscilloscope</span><span>GBF</span><span>Multimètre</span><span>Alimentation stabilisée</span></div>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Pratiquer l’électronique analogique</h4>
+<p>
                       Les TP d’électronique analogique m’ont appris à utiliser les appareils de mesure
                       de manière rigoureuse : générateur basse fréquence, oscilloscope, alimentation
                       stabilisée et multimètre. L’objectif était d’observer un signal, de mesurer une
                       grandeur et d’interpréter le comportement du montage.
                     </p>
-          
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Pratiquer l’électronique analogique</h4>
             <p>
                       Cette compétence est importante parce qu’un schéma correct ne suffit pas toujours :
                       il faut savoir vérifier la réalité du montage, repérer un mauvais câblage, un seuil
@@ -451,17 +430,19 @@ if (boutonJoueur1Appuye) {
           </details>
         </article>
         <article class="card know-card">
-          <h3>Énergie électrique</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><h3>Énergie électrique</h3></div>
+          <p class="know-lede">Mesurer tensions, courants et puissances sur des réseaux monophasés et triphasés en TBTS.</p>
+          <div class="skill-chip-row know-tools"><span>Monophasé</span><span>Triphasé</span><span>Étoile / triangle</span><span>TBTS</span></div>
+          
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Comprendre l’énergie électrique</h4>
+<p>
                       En énergie électrique, j’ai étudié des systèmes monophasés et triphasés avec une
                       alimentation TBTS. Les manipulations m’ont permis de mesurer tensions, courants
                       et puissances, puis de comprendre les différences entre les montages étoile et
                       triangle.
                     </p>
-          
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Comprendre l’énergie électrique</h4>
             <p>
                       Cette compétence complète les projets électroniques : elle m’aide à mieux comprendre
                       l’alimentation des systèmes, les grandeurs électriques mises en jeu et l’importance
@@ -474,22 +455,18 @@ if (boutonJoueur1Appuye) {
           </details>
         </article>
         <article class="card know-card">
-          <h3>Automates industriels</h3>
-          <p>
+          <div class="know-head"><span class="know-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><h3>Automates industriels</h3></div>
+          <p class="know-lede">Comprendre et décrire une station de presse pneumatique pilotée par un automate Siemens.</p>
+          <div class="skill-chip-row know-tools"><span>Siemens ET200SP</span><span>TIA Portal</span><span>GRAFCET</span><span>GEMMA</span><span>Ladder</span></div>
+          <details class="know-more">
+            <summary>En savoir plus</summary>
+            <h4>Découvrir les automates industriels</h4>
+<p>
                       En TP d’automatisme, j’ai travaillé sur la plateforme CPLab FESTO avec une
                       station de presse pneumatique pilotée par automate Siemens ET200SP. Le travail
                       consistait à comprendre les capteurs, les actionneurs, les sécurités, puis à
                       représenter le fonctionnement avec des outils industriels.
                     </p>
-          <div class="skill-chip-row">
-                      <span>TIA Portal</span>
-                      <span>GRAFCET</span>
-                      <span>GEMMA</span>
-                      <span>Ladder</span>
-                    </div>
-          <details class="know-more">
-            <summary>En savoir plus</summary>
-            <h4>Découvrir les automates industriels</h4>
             <p>
                       Le GRAFCET m’a permis de décrire la production normale étape par étape. Le GEMMA
                       m’a aidé à prendre en compte les modes de marche et d’arrêt. Enfin, la programmation
@@ -578,7 +555,7 @@ if (boutonJoueur1Appuye) {
     </div>
   </footer>
 
-  <script src="main.js?v=20261208e"></script>
+  <script src="main.js?v=20261210a"></script>
 
 </body>
 </html>

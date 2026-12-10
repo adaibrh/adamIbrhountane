@@ -359,3 +359,20 @@ document.addEventListener('DOMContentLoaded', () => {
   b.addEventListener('click', () => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } else { v.pause(); } });
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
 })();
+
+// Parallaxe légère du bandeau labo (À propos)
+(function () {
+  const els = document.querySelectorAll('[data-parallax]');
+  if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let tick = false;
+  const run = () => {
+    els.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1..1
+      el.style.transform = `translate3d(0, ${(-p * 12).toFixed(2)}%, 0)`;
+    });
+    tick = false;
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  run();
+})();
