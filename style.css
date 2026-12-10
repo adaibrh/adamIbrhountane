@@ -4376,3 +4376,4 @@ body:has(.spec-strip) .sport-layout:has(.project-summary) { margin-left: auto; m
 html body .sport-intro .section-kicker { margin-bottom: 0.4rem; }
 html body .project-cover figcaption { background: none !important; border: 0 !important; }
 html body .project-hero + .section .project-cover img { width: auto; max-width: 100%; height: auto; object-fit: contain; display: block; margin: 0 auto; }
+html body .section .skills-grid { align-items: start; }
