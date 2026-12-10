@@ -369,10 +369,29 @@ document.addEventListener('DOMContentLoaded', () => {
     els.forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
       const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1..1
-      el.style.transform = `translate3d(0, ${(-p * 12).toFixed(2)}%, 0)`;
+      el.style.transform = `translate3d(0, ${(-p * 5).toFixed(2)}%, 0)`;
     });
     tick = false;
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  run();
+})();
+
+// Parcours académique : révélation des étapes et remplissage de la ligne au scroll
+(function () {
+  const tree = document.querySelector('[data-path-tree]');
+  if (!tree) return;
+  const nodes = [...tree.querySelectorAll('.path-node')];
+  let tick = false;
+  const run = () => {
+    const r = tree.getBoundingClientRect();
+    const y = innerHeight * 0.7;
+    const fill = Math.max(0, Math.min(1, (y - r.top) / r.height));
+    tree.style.setProperty('--fill', (fill * 100).toFixed(1) + '%');
+    nodes.forEach(n => { if (n.getBoundingClientRect().top < y) n.classList.add('is-in'); });
+    tick = false;
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('resize', run);
   run();
 })();

@@ -10,7 +10,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261210c">
+  <link rel="stylesheet" href="style.css?v=20261210f">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -102,10 +102,10 @@
   </section>
 
   <!-- BANDEAU LABO -->
-  <section class="lab-band" aria-label="Au laboratoire de l’IUT">
-    <div class="lab-band-media" data-parallax><img src="assets/images/labo-iut-dos.jpg" alt="Adam de dos, au poste de travail d’une salle de TP de l’IUT" loading="lazy"></div>
+  <section class="lab-band" aria-label="En salle de projet à l’IUT">
+    <div class="lab-band-media" data-parallax><img src="assets/images/labo-iut-dos-fondu.webp" alt="Adam de dos, au poste de travail en salle de projet de l’IUT" loading="lazy"></div>
     <div class="container lab-band-text">
-      <p class="lab-band-quote">Au labo de l’IUT, là où les projets prennent forme.</p>
+      <p class="lab-band-quote">En salle de projet à l’IUT, là où les idées deviennent des cartes.</p>
     </div>
   </section>
 
@@ -199,33 +199,64 @@
       </div>
 
       <!-- PARCOURS ACADÉMIQUE -->
-      <div class="card" style="margin-top: 3rem;">
+      <div class="card path-section" style="margin-top: 3rem;">
 
         <h2>Parcours académique</h2>
 
-        <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 2rem;">
-
-          <div>
-            <h3>Brevet des collèges</h3>
-            <p>Mention Très Bien</p>
-          </div>
-
-          <div>
-            <h3>Baccalauréat — 2024</h3>
-            <p>Scientifique international — Mention Très Bien</p>
-          </div>
-
-          <div>
-            <h3>Année de césure</h3>
-            <p>Installation en France et démarches administratives</p>
-          </div>
-
-          <div>
-            <h3>BUT GEII — depuis 2025</h3>
-            <p>Génie Électrique et Informatique Industrielle</p>
-          </div>
-
-        </div>
+        <ol class="path-tree" data-path-tree>
+            <li class="path-node path-left">
+              <span class="path-dot" aria-hidden="true"></span>
+              <div class="path-body">
+                <span class="path-year">Collège</span>
+                <h3>Brevet des collèges</h3>
+                <p>Mention Très Bien</p>
+              </div>
+            </li>
+            <li class="path-node path-right">
+              <span class="path-dot" aria-hidden="true"></span>
+              <div class="path-body">
+                <span class="path-year">2024</span>
+                <h3>Baccalauréat</h3>
+                <p>Scientifique international — Mention Très Bien</p>
+                <div class="path-chips"><span>Maroc</span><span>Sciences</span></div>
+              </div>
+            </li>
+            <li class="path-node path-left">
+              <span class="path-dot" aria-hidden="true"></span>
+              <div class="path-body">
+                <span class="path-year">2024 – 2025</span>
+                <h3>Année de césure</h3>
+                <p>Installation en France et démarches administratives</p>
+                <div class="path-chips"><span>France</span></div>
+              </div>
+            </li>
+            <li class="path-node path-right">
+              <span class="path-dot" aria-hidden="true"></span>
+              <div class="path-body">
+                <span class="path-year">Depuis 2025</span>
+                <h3>BUT GEII</h3>
+                <p>Génie Électrique et Informatique Industrielle</p>
+                <div class="path-chips"><span>IUT de Bordeaux</span><span>Électronique</span><span>Informatique industrielle</span></div>
+              </div>
+            </li>
+            <li class="path-node path-left">
+              <span class="path-dot" aria-hidden="true"></span>
+              <div class="path-body">
+                <span class="path-year">2e année</span>
+                <h3>Parcours ESE</h3>
+                <p>Électronique et systèmes embarqués</p>
+                <div class="path-chips"><span>Implanter</span><span>Concevoir</span><span>Vérifier</span></div>
+              </div>
+            </li>
+            <li class="path-node path-goal">
+              <span class="path-dot path-dot-goal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L14 16h-4l-2.5-3.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M10 16l-1.5 4M14 16l1.5 4M12 16v5"/></svg></span>
+              <div class="path-body">
+                <span class="path-year">Ensuite</span>
+                <h3>École d’ingénieurs</h3>
+                <p>Intégrer une grande école d’ingénieurs en électronique pour travailler dans l’aérospatial.</p>
+              </div>
+            </li>
+          </ol>
 
       </div>
 
@@ -251,7 +282,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261210c"></script>
+  <script src="main.js?v=20261210f"></script>
 
 </body>
 </html>
