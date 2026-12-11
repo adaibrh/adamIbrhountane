@@ -4377,3 +4377,51 @@ html body .sport-intro .section-kicker { margin-bottom: 0.4rem; }
 html body .project-cover figcaption { background: none !important; border: 0 !important; }
 html body .project-hero + .section .project-cover img { width: auto; max-width: 100%; height: auto; object-fit: contain; display: block; margin: 0 auto; }
 html body .section .skills-grid { align-items: start; }
+
+/* =====================================================================
+   ACCUEIL EN 3 COULEURS : bleu nuit spatial, blanc, orange (accent seul)
+   ===================================================================== */
+.page-home { background: #0a1730; }
+.page-home .section-soft {
+  color: #e9eef6; border: 0;
+  background:
+    radial-gradient(1px 1px at 12% 20%, rgba(255,255,255,.8) 60%, transparent 61%),
+    radial-gradient(1px 1px at 63% 55%, rgba(255,255,255,.7) 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 88% 15%, rgba(255,255,255,.8) 60%, transparent 61%),
+    radial-gradient(1px 1px at 35% 85%, rgba(207,227,255,.8) 60%, transparent 61%),
+    linear-gradient(180deg, #163a63 0%, #10284a 45%, #0a1730 100%);
+  background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 100% 100%;
+}
+.page-home .section-soft h2, .page-home .section-soft h3 { color: #f4f1ea; }
+.page-home .section-soft p, .page-home .section-soft .section-header p { color: rgba(233, 238, 246, 0.78); }
+.page-home .section-soft .section-kicker, .page-home .section-soft .project-tags .tag-type { color: #f0a868; }
+.page-home .section-soft .project-tags li { color: rgba(233, 238, 246, 0.6); }
+.page-home .section-soft .project-tech li { background: rgba(255,255,255,0.08) !important; color: #e9eef6 !important; }
+.page-home .section-soft .project-cover, .page-home .section-soft .project-card-media { background: transparent; }
+.page-home .section-soft .project-cover img, .page-home .section-soft .project-card-media img { box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+.page-home .section-soft .btn-primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+/* Bandeau d'appel : plus d'aplat orange, même nuit étoilée, séparé par un fin trait */
+html body.page-home .cta-band { background: #0a1730; padding: clamp(3rem, 6vw, 4.5rem) 0; }
+html body.page-home .cta-band-inner { border-top: 1px solid rgba(255,255,255,0.12); padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+html body.page-home .cta-band h2 { color: #f4f1ea; }
+html body.page-home .cta-band p { color: rgba(233, 238, 246, 0.75); }
+html body.page-home .cta-band .btn-light { background: var(--orange); color: #fff; border-color: var(--orange); }
+html body.page-home .cta-band .btn-outline-light { background: transparent; color: #f4f1ea; border: 1px solid rgba(255,255,255,0.3); }
+
+/* Pied de page : même bleu nuit partout (fait le lien avec l'accueil) */
+html body .site-footer { background: #0a1730; }
+html body.page-home .site-footer { border-top: 1px solid rgba(255,255,255,0.08); }
+html body .cybercv-fab { background: #0a1730; }
+html body.page-home .section-soft p, html body.page-home .section-soft .project-card-content p { color: rgba(233, 238, 246, 0.78); }
+html body.page-home .section-soft .project-cover, html body.page-home .section-soft .card .project-cover, html body.page-home .section-soft figure { background: transparent !important; padding: 0 !important; }
+html body.page-home .section-soft .project-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #fff; }
+html body.page-home .section-soft .project-cover img[src*="kart"] { object-fit: contain; }
+html body.page-home .section-soft .section-cta { text-align: center; display: flex; justify-content: center; }
+html body.page-home .section-soft .card { border-top: 0 !important; padding-top: 0 !important; }
+html body.page-home .section-soft .project-card-media { background: transparent !important; padding: 0 !important; border: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; }
+html body.page-home .section-soft .project-card-media img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; padding: 0; box-shadow: none; }
+html body.page-home .section-soft .project-card-media img[src*="kah"] { object-fit: cover; background: #fff; }
+html body.page-home .section-soft .project-card-content { padding: 1.1rem 0 0; }
+html body.page-home .section-soft .section-cta { width: 100%; }
+html body.page-home .section-soft .section-cta { display: block !important; text-align: center !important; margin: 2.5rem auto 0 !important; max-width: none !important; }
